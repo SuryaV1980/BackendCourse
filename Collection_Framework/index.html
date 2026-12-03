@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Collection Framework Assignments | Surya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+      background: #2563eb;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+    .nav-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+    }
+    .header-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .header-card h1 {
+      font-size: 32px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    .header-card p {
+      color: #94a3b8;
+      font-size: 16px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .summary-card {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .summary-card:hover {
+      border-color: #60a5fa;
+      transform: translateY(-3px);
+      background: rgba(37, 99, 235, 0.15);
+    }
+    .summary-card .q-num {
+      font-size: 12px;
+      color: #93c5fd;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .summary-card .q-ans {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 4px 0;
+    }
+    .summary-card .q-desc {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .tabs-wrapper {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: white;
+      border-color: #60a5fa;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    }
+    .program-view {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .program-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .info-card {
+      background: rgba(30, 41, 59, 0.7);
+      border-left: 4px solid #3b82f6;
+      border-radius: 12px;
+      padding: 22px 25px;
+      margin-bottom: 25px;
+    }
+    .info-card h2 {
+      font-size: 20px;
+      color: #93c5fd;
+      margin-bottom: 10px;
+    }
+    .info-card p {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .answer-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-family: 'Fira Code', monospace;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .why-list {
+      margin: 10px 0 12px 20px;
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .why-list li {
+      margin-bottom: 4px;
+    }
+    .info-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tag {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .code-window {
+      background: #1e1e1e;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    .window-header {
+      background: #2d3748;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #475569;
+    }
+    .window-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+    .file-name {
+      font-family: 'Fira Code', monospace;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .window-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .action-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .action-btn:hover {
+      background: #2563eb;
+    }
+    .action-btn.secondary {
+      background: #475569;
+    }
+    .action-btn.secondary:hover {
+      background: #64748b;
+    }
+    pre[class*="language-"] {
+      margin: 0 !important;
+      padding: 20px !important;
+      background: #1e1e1e !important;
+      font-family: 'Fira Code', monospace !important;
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    code[class*="language-"] {
+      font-family: 'Fira Code', monospace !important;
+    }
+    .terminal-window {
+      background: #090d16;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .terminal-header {
+      background: #111827;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-bottom: 1px solid #1f2937;
+    }
+    .terminal-body {
+      padding: 18px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #4ade80;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .terminal-prompt {
+      color: #60a5fa;
+    }
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index/main.html" class="nav-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to All Projects
+      </a>
+      <a href="../index.html" class="nav-btn">
+        <i class="fa-solid fa-house"></i> Portfolio Home
+      </a>
+    </div>
+
+    <div class="header-card">
+      <h1><i class="fa-brands fa-java"></i> Java Collection Framework Assignment</h1>
+      <p>Source code written by Surya for Backend Course Java Collection Framework Assignment. Demonstrating <code>ArrayList</code>, <code>LinkedList</code>, and <code>HashSet</code> across real-world scenarios.</p>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card" onclick="switchTab('studentmarks')">
+        <div class="q-num">Assignment 1</div>
+        <div class="q-ans">ArrayList</div>
+        <div class="q-desc">Student marks, duplicates &amp; index access</div>
+      </div>
+      <div class="summary-card" onclick="switchTab('musicplayer')">
+        <div class="q-num">Assignment 2</div>
+        <div class="q-ans">LinkedList</div>
+        <div class="q-desc">Add first, remove last &amp; song navigation</div>
+      </div>
+      <div class="summary-card" onclick="switchTab('emailregistration')">
+        <div class="q-num">Assignment 3</div>
+        <div class="q-ans">HashSet</div>
+        <div class="q-desc">Unique email registration check</div>
+      </div>
+    </div>
+
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" onclick="switchTab('studentmarks')">
+        <i class="fa-solid fa-list-ol"></i> 1. Student Marks (ArrayList)
+      </button>
+      <button class="tab-btn" onclick="switchTab('musicplayer')">
+        <i class="fa-solid fa-music"></i> 2. Music Player (LinkedList)
+      </button>
+      <button class="tab-btn" onclick="switchTab('emailregistration')">
+        <i class="fa-solid fa-envelope-circle-check"></i> 3. Unique Emails (HashSet)
+      </button>
+    </div>
+
+    <!-- 1. STUDENT MARKS (ARRAYLIST) -->
+    <div id="studentmarks" class="program-view active">
+      <div class="info-card">
+        <h2>Assignment 1: Student Marks Management</h2>
+        <p><strong>Scenario:</strong> You are developing a student management application. You need to store student marks, allow duplicate marks, and retrieve marks using an index.</p>
+        <p><strong>Question:</strong> Which collection would you use and why?</p>
+        <p><strong>Answer:</strong> <span class="answer-badge">ArrayList (java.util.ArrayList)</span></p>
+        <ul class="why-list">
+          <li><strong>Allows Duplicates:</strong> Implements the <code>List</code> interface, so multiple students can have identical marks (e.g., 85, 92, 85).</li>
+          <li><strong>Fast Index-Based Retrieval:</strong> Backed by a dynamic resizable array, providing <strong>O(1)</strong> constant-time access with <code>get(index)</code> and <code>set(index, value)</code>.</li>
+          <li><strong>Preserves Insertion Order &amp; Dynamic Sizing:</strong> Automatically grows as new marks are added without needing a fixed array size.</li>
+        </ul>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> StudentMarks.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.Assignment3</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> List / Dynamic Array</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> StudentMarks.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-studentmarks')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="StudentMarks.java" download="StudentMarks.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-studentmarks" class="language-java">package com.java.Assignment3;
+
+import java.util.ArrayList;
+
+public class StudentMarks {
+
+    public static void main(String[] args) {
+        // ArrayList allows duplicates, maintains insertion order, and supports O(1) index-based retrieval
+        ArrayList&lt;Integer&gt; marks = new ArrayList&lt;&gt;();
+
+        marks.add(85);
+        marks.add(92);
+        marks.add(85); // Duplicate mark allowed
+        marks.add(78);
+        marks.add(90);
+
+        System.out.println("All Student Marks: " + marks);
+        System.out.println("Total Students: " + marks.size());
+        System.out.println("Mark at index 0: " + marks.get(0));
+        System.out.println("Mark at index 2 (duplicate): " + marks.get(2));
+
+        // Update mark at index 3
+        marks.set(3, 82);
+        System.out.println("Updated Marks List: " + marks);
+    }
+}
+// Q1. Scenario: Student management application storing student marks, allowing duplicates,
+// and retrieving marks using an index.
+// Collection: ArrayList (java.util.ArrayList)</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (Verified Execution)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . StudentMarks.java && java com.java.Assignment3.StudentMarks</span>
+All Student Marks: [85, 92, 85, 78, 90]
+Total Students: 5
+Mark at index 0: 85
+Mark at index 2 (duplicate): 85
+Updated Marks List: [85, 92, 85, 82, 90]</div>
+      </div>
+    </div>
+
+    <!-- 2. MUSIC PLAYER (LINKEDLIST) -->
+    <div id="musicplayer" class="program-view">
+      <div class="info-card">
+        <h2>Assignment 2: Music Player Playlist</h2>
+        <p><strong>Scenario:</strong> You are developing a music player. Users can add songs at the beginning, remove songs from the end, and navigate through songs.</p>
+        <p><strong>Question:</strong> Which collection is suitable?</p>
+        <p><strong>Answer:</strong> <span class="answer-badge">LinkedList (java.util.LinkedList)</span></p>
+        <ul class="why-list">
+          <li><strong>Efficient End Operations (Deque):</strong> Uses a doubly-linked list structure, so <code>addFirst()</code> and <code>removeLast()</code> run in <strong>O(1)</strong> time without shifting elements (unlike <code>ArrayList</code>).</li>
+          <li><strong>Playlist Navigation:</strong> Implements both <code>List</code> and <code>Deque</code>, supporting ordered song traversal and bidirectional navigation via <code>listIterator()</code>.</li>
+        </ul>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> MusicPlayer.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.Assignment3</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> List + Deque</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> MusicPlayer.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-musicplayer')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="MusicPlayer.java" download="MusicPlayer.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-musicplayer" class="language-java">package com.java.Assignment3;
+
+import java.util.LinkedList;
+
+public class MusicPlayer {
+
+    public static void main(String[] args) {
+        // LinkedList implements both List and Deque:
+        // O(1) addFirst / removeLast and bidirectional navigation via ListIterator
+
+    	        LinkedList&lt;String&gt; songs = new LinkedList&lt;&gt;();
+
+    	        songs.add("Song A");
+    	        songs.add("Song B");
+    	        songs.add("Song C");
+
+    	        songs.addFirst("Song Intro");
+    	        songs.removeLast();
+
+    	        System.out.println(songs);
+    }
+}
+// Q2. Scenario: Music player where users add songs at the beginning,
+// remove songs from the end, and navigate through songs.
+// Collection: LinkedList (java.util.LinkedList)</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (Verified Execution)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . MusicPlayer.java && java com.java.Assignment3.MusicPlayer</span>
+[Song Intro, Song A, Song B]</div>
+      </div>
+    </div>
+
+    <!-- 3. UNIQUE EMAIL REGISTRATION (HASHSET) -->
+    <div id="emailregistration" class="program-view">
+      <div class="info-card">
+        <h2>Assignment 3: Registration System Without Duplicate Emails</h2>
+        <p><strong>Scenario:</strong> A registration system should not allow duplicate email addresses.</p>
+        <p><strong>Question:</strong> Which collection should be used?</p>
+        <p><strong>Answer:</strong> <span class="answer-badge">HashSet (java.util.HashSet)</span></p>
+        <ul class="why-list">
+          <li><strong>No Duplicates Allowed:</strong> Implements the <code>Set</code> interface; attempting to insert an existing email via <code>add(email)</code> returns <code>false</code> and ignores the duplicate.</li>
+          <li><strong>O(1) Average Time Complexity:</strong> Uses hashing internally to check uniqueness and insert emails in constant average time.</li>
+        </ul>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> EmailRegistration.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.Assignment3</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Set / Uniqueness</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> EmailRegistration.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-emailregistration')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="EmailRegistration.java" download="EmailRegistration.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-emailregistration" class="language-java">package com.java.Assignment3;
+
+import java.util.HashSet;
+
+public class EmailRegistration {
+
+    public static void main(String[] args) {
+        // HashSet enforces uniqueness (no duplicate emails) with O(1) average lookup
+    	HashSet&lt;String&gt; emails = new HashSet&lt;&gt;();
+
+        emails.add("Kimchaeyoung@gmail.com");
+        emails.add("yuki@gmail.com");
+        emails.add("hina@gmail.com");
+
+        System.out.println(emails);
+    }
+}
+// Q4. Scenario: Registration system that should not allow duplicate email addresses.
+// Collection: HashSet (java.util.HashSet)</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (Verified Execution)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . EmailRegistration.java && java com.java.Assignment3.EmailRegistration</span>
+[yuki@gmail.com, Kimchaeyoung@gmail.com, hina@gmail.com]</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Surya | Java Backend Development • Java Collection Framework Assignment
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">Code copied to clipboard!</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.program-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetView = document.getElementById(tabId);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      const tabs = ['studentmarks', 'musicplayer', 'emailregistration'];
+      const index = tabs.indexOf(tabId);
+      if (index !== -1 && buttons[index]) {
+        buttons[index].classList.add('active');
+      }
+
+      window.location.hash = tabId;
+    }
+
+    function copyCode(elementId) {
+      const codeElement = document.getElementById(elementId);
+      if (codeElement) {
+        navigator.clipboard.writeText(codeElement.innerText).then(() => {
+          showToast('Code copied to clipboard!');
+        }).catch(err => {
+          showToast('Failed to copy code.');
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    function handleRoute() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const fileParam = urlParams.get('file');
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const target = fileParam ? fileParam.toLowerCase() : hash;
+
+      const validTabs = ['studentmarks', 'musicplayer', 'emailregistration'];
+      if (target && validTabs.includes(target)) {
+        switchTab(target);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', handleRoute);
+    window.addEventListener('hashchange', handleRoute);
+  </script>
+</body>
+</html>

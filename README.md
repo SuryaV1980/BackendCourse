@@ -53,6 +53,18 @@ Welcome to my Java Full Stack Backend course repository!
 - [`SmallestNumber.java`](assignment/SmallestNumber.java) — Finds the minimum element in an array.
 - 🔗 **Interactive Viewer:** [View Online](https://suryav1980.github.io/BackendCourse/assignment/index.html)
 
+### 7. [Java Collection Framework Assignments (`Collection_Framework/`)](Collection_Framework/)
+- [`StudentMarks.java`](Collection_Framework/StudentMarks.java) — Uses `ArrayList` to store student marks, allow duplicates, and retrieve by index.
+- [`MusicPlayer.java`](Collection_Framework/MusicPlayer.java) — Uses `LinkedList` (`List` + `Deque`) for adding at the beginning and removing from the end of a playlist.
+- [`EmailRegistration.java`](Collection_Framework/EmailRegistration.java) — Uses `HashSet` to store unique email addresses without duplicates.
+- 🔗 **Interactive Viewer:** [View Online](https://suryav1980.github.io/BackendCourse/Collection_Framework/index.html)
+
+### 8. [Java Map Assignments (`map assignement/`)](map%20assignement/)
+- [`EmployeeRecords.java`](map%20assignement/EmployeeRecords.java) — Uses `HashMap` to store unique Employee IDs and replace existing names when the same ID is inserted.
+- [`CustomerOrders.java`](map%20assignement/CustomerOrders.java) — Uses `LinkedHashMap` to preserve order placement sequence without allowing duplicate order IDs.
+- [`StudentRollNumbers.java`](map%20assignement/StudentRollNumbers.java) — Uses `TreeMap` to keep student roll numbers sorted in ascending order without duplicate keys.
+- 🔗 **Interactive Viewer:** [View Online](https://suryav1980.github.io/BackendCourse/map%20assignement/index.html)
+
 ---
 
 Developed by **Surya** • Java Backend Development
