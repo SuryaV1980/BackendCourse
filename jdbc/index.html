@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java JDBC Assignments | Surya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+      background: #2563eb;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+    .nav-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+    }
+    .header-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .header-card h1 {
+      font-size: 32px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    .header-card p {
+      color: #94a3b8;
+      font-size: 16px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .summary-card {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .summary-card:hover {
+      border-color: #60a5fa;
+      transform: translateY(-3px);
+      background: rgba(37, 99, 235, 0.15);
+    }
+    .summary-card .q-num {
+      font-size: 12px;
+      color: #93c5fd;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .summary-card .q-ans {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 4px 0;
+    }
+    .summary-card .q-desc {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .tabs-wrapper {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: white;
+      border-color: #60a5fa;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    }
+    .program-view {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .program-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .info-card {
+      background: rgba(30, 41, 59, 0.7);
+      border-left: 4px solid #3b82f6;
+      border-radius: 12px;
+      padding: 22px 25px;
+      margin-bottom: 25px;
+    }
+    .info-card h2 {
+      font-size: 20px;
+      color: #93c5fd;
+      margin-bottom: 10px;
+    }
+    .info-card p {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .why-list {
+      margin: 10px 0 12px 20px;
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .why-list li {
+      margin-bottom: 4px;
+    }
+    .info-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tag {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .code-window {
+      background: #1e1e1e;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    .window-header {
+      background: #2d3748;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #475569;
+    }
+    .window-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+    .file-name {
+      font-family: 'Fira Code', monospace;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .window-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .action-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .action-btn:hover {
+      background: #2563eb;
+    }
+    .action-btn.secondary {
+      background: #475569;
+    }
+    .action-btn.secondary:hover {
+      background: #64748b;
+    }
+    pre[class*="language-"] {
+      margin: 0 !important;
+      padding: 20px !important;
+      background: #1e1e1e !important;
+      font-family: 'Fira Code', monospace !important;
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    code[class*="language-"] {
+      font-family: 'Fira Code', monospace !important;
+    }
+    .terminal-window {
+      background: #090d16;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .terminal-header {
+      background: #111827;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-bottom: 1px solid #1f2937;
+    }
+    .terminal-body {
+      padding: 18px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #4ade80;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .terminal-prompt {
+      color: #60a5fa;
+    }
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index/main.html" class="nav-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to All Projects
+      </a>
+      <a href="../index.html" class="nav-btn">
+        <i class="fa-solid fa-house"></i> Portfolio Home
+      </a>
+    </div>
+
+    <div class="header-card">
+      <h1><i class="fa-solid fa-database"></i> Java JDBC Assignments</h1>
+      <p>Source code written by Surya for Backend Course Java JDBC Assignment. Demonstrating <code>Statement</code>, <code>PreparedStatement</code>, <code>CallableStatement</code> (stored procedures with <code>IN</code>/<code>OUT</code> parameters), and <code>Connection</code> transactions (<code>commit</code>, <code>rollback</code>, <code>Savepoint</code>, and batch processing) on the <code>student</code> table.</p>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card" onclick="switchTab('statement')">
+        <div class="q-num">Part A</div>
+        <div class="q-ans">Statement</div>
+        <div class="q-desc">Insert, display all, update Arun, delete ID 3 &amp; filter &gt; 80</div>
+      </div>
+      <div class="summary-card" onclick="switchTab('preparedstatement')">
+        <div class="q-num">Part B</div>
+        <div class="q-ans">PreparedStatement</div>
+        <div class="q-desc">Scanner-driven CRUD &amp; city lookup with ? placeholders</div>
+      </div>
+      <div class="summary-card" onclick="switchTab('callablestatement')">
+        <div class="q-num">Part C</div>
+        <div class="q-ans">CallableStatement</div>
+        <div class="q-desc">5 stored procedures with IN and OUT parameters</div>
+      </div>
+      <div class="summary-card" onclick="switchTab('transaction')">
+        <div class="q-num">Part D</div>
+        <div class="q-ans">Transactions</div>
+        <div class="q-desc">Commit, rollback, savepoint, batch insert &amp; COUNT(*)</div>
+      </div>
+      <div class="summary-card" onclick="switchTab('sql')">
+        <div class="q-num">Schema &amp; SQL</div>
+        <div class="q-ans">student.sql</div>
+        <div class="q-desc">CREATE TABLE student &amp; MySQL stored procedures</div>
+      </div>
+    </div>
+
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" onclick="switchTab('statement')">
+        <i class="fa-solid fa-terminal"></i> A. Statement
+      </button>
+      <button class="tab-btn" onclick="switchTab('preparedstatement')">
+        <i class="fa-solid fa-shield-halved"></i> B. PreparedStatement
+      </button>
+      <button class="tab-btn" onclick="switchTab('callablestatement')">
+        <i class="fa-solid fa-gears"></i> C. CallableStatement
+      </button>
+      <button class="tab-btn" onclick="switchTab('transaction')">
+        <i class="fa-solid fa-code-commit"></i> D. Transactions &amp; Batch
+      </button>
+      <button class="tab-btn" onclick="switchTab('sql')">
+        <i class="fa-solid fa-table"></i> student.sql
+      </button>
+    </div>
+
+    <!-- A. STATEMENT -->
+    <div id="statement" class="program-view active">
+      <div class="info-card">
+        <h2>Part A: JDBC Statement Operations</h2>
+        <p>Demonstrates basic SQL execution against the <code>student(id, name, mark, city)</code> table using <code>java.sql.Statement</code>:</p>
+        <ul class="why-list">
+          <li>Insert a new student record using <code>executeUpdate()</code>.</li>
+          <li>Display all student records using <code>executeQuery()</code> and <code>ResultSet</code>.</li>
+          <li>Update Arun's mark to 95.</li>
+          <li>Delete student with ID 3.</li>
+          <li>Display students who scored above 80.</li>
+        </ul>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> StatementOperations.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.jdbc</span>
+          <span class="tag"><i class="fa-solid fa-database"></i> java.sql.Statement</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> StatementOperations.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-statement')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="StatementOperations.java" download="StatementOperations.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-statement" class="language-java">package com.java.jdbc;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class StatementOperations {
+
+    private static final String DB_URL =
+            System.getenv().getOrDefault("DB_URL", "jdbc:mysql://localhost:3306/studentdb");
+    private static final String DB_USER =
+            System.getenv().getOrDefault("DB_USER", "root");
+    private static final String DB_PASSWORD =
+            System.getenv().getOrDefault("DB_PASSWORD", "root");
+
+    private static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+    }
+
+    private static void printResultSet(ResultSet rs) throws SQLException {
+        boolean found = false;
+        while (rs.next()) {
+            found = true;
+            System.out.printf("ID: %-3d | Name: %-15s | Mark: %-3d | City: %s%n",
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getInt("mark"),
+                    rs.getString("city"));
+        }
+        if (!found) {
+            System.out.println("No student records found.");
+        }
+    }
+
+    public static void main(String[] args) {
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement()) {
+
+            // Ensure table exists and reset sample rows for repeatable demonstration
+            stmt.executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS student ("
+                    + "id INT PRIMARY KEY, "
+                    + "name VARCHAR(50), "
+                    + "mark INT, "
+                    + "city VARCHAR(30))");
+            stmt.executeUpdate("DELETE FROM student WHERE id IN (1, 2, 3, 4)");
+            stmt.executeUpdate(
+                    "INSERT INTO student VALUES "
+                    + "(1, 'Arun', 78, 'Chennai'), "
+                    + "(2, 'Priya', 91, 'Bengaluru'), "
+                    + "(3, 'Karthik', 74, 'Madurai')");
+
+            // 1. Insert a new student record
+            int inserted = stmt.executeUpdate(
+                    "INSERT INTO student (id, name, mark, city) "
+                    + "VALUES (4, 'Divya', 86, 'Coimbatore')");
+            System.out.println("1. Inserted new student record (rows affected: " + inserted + ")");
+
+            // 2. Display all student records
+            System.out.println("\n2. All Student Records:");
+            try (ResultSet rs = stmt.executeQuery("SELECT id, name, mark, city FROM student ORDER BY id")) {
+                printResultSet(rs);
+            }
+
+            // 3. Update Arun's mark to 95
+            int updated = stmt.executeUpdate(
+                    "UPDATE student SET mark = 95 WHERE name = 'Arun'");
+            System.out.println("\n3. Updated Arun's mark to 95 (rows affected: " + updated + ")");
+
+            // 4. Delete student with ID 3
+            int deleted = stmt.executeUpdate(
+                    "DELETE FROM student WHERE id = 3");
+            System.out.println("\n4. Deleted student with ID 3 (rows affected: " + deleted + ")");
+
+            // 5. Display students who scored above 80
+            System.out.println("\n5. Students who scored above 80:");
+            try (ResultSet rs = stmt.executeQuery(
+                    "SELECT id, name, mark, city FROM student WHERE mark &gt; 80 ORDER BY mark DESC")) {
+                printResultSet(rs);
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Database error: " + e.getMessage());
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Sample Console Output (MySQL + mysql-connector-j)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . StatementOperations.java &amp;&amp; java -cp ".;mysql-connector-j-8.0.33.jar" com.java.jdbc.StatementOperations</span>
+1. Inserted new student record (rows affected: 1)
+
+2. All Student Records:
+ID: 1   | Name: Arun            | Mark: 78  | City: Chennai
+ID: 2   | Name: Priya           | Mark: 91  | City: Bengaluru
+ID: 3   | Name: Karthik         | Mark: 74  | City: Madurai
+ID: 4   | Name: Divya           | Mark: 86  | City: Coimbatore
+
+3. Updated Arun's mark to 95 (rows affected: 1)
+
+4. Deleted student with ID 3 (rows affected: 1)
+
+5. Students who scored above 80:
+ID: 1   | Name: Arun            | Mark: 95  | City: Chennai
+ID: 2   | Name: Priya           | Mark: 91  | City: Bengaluru
+ID: 4   | Name: Divya           | Mark: 86  | City: Coimbatore</div>
+      </div>
+    </div>
+
+    <!-- B. PREPAREDSTATEMENT -->
+    <div id="preparedstatement" class="program-view">
+      <div class="info-card">
+        <h2>Part B: JDBC PreparedStatement with Scanner Input</h2>
+        <p>Uses parameterized <code>PreparedStatement</code> queries with <code>java.util.Scanner</code> input to safely handle user-supplied values:</p>
+        <ul class="why-list">
+          <li>Accept student ID, name, mark and city using <code>Scanner</code> and insert the record.</li>
+          <li>Accept student ID and update the mark.</li>
+          <li>Accept student ID and display student details.</li>
+          <li>Accept city and display students from that city.</li>
+          <li>Accept student ID and delete the record.</li>
+        </ul>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> PreparedStatementOperations.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.jdbc</span>
+          <span class="tag"><i class="fa-solid fa-shield-halved"></i> Parameterized Queries</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> PreparedStatementOperations.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-preparedstatement')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="PreparedStatementOperations.java" download="PreparedStatementOperations.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-preparedstatement" class="language-java">package com.java.jdbc;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.Scanner;
+
+public class PreparedStatementOperations {
+
+    private static final String DB_URL =
+            System.getenv().getOrDefault("DB_URL", "jdbc:mysql://localhost:3306/studentdb");
+    private static final String DB_USER =
+            System.getenv().getOrDefault("DB_USER", "root");
+    private static final String DB_PASSWORD =
+            System.getenv().getOrDefault("DB_PASSWORD", "root");
+
+    private static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+    }
+
+    private static int readInt(Scanner sc, String prompt) {
+        System.out.print(prompt);
+        return Integer.parseInt(sc.nextLine().trim());
+    }
+
+    private static String readText(Scanner sc, String prompt) {
+        System.out.print(prompt);
+        return sc.nextLine().trim();
+    }
+
+    private static void insertStudent(Connection conn, Scanner sc) throws SQLException {
+        System.out.println("--- 1. Insert Student Record ---");
+        int id = readInt(sc, "Enter Student ID: ");
+        String name = readText(sc, "Enter Student Name: ");
+        int mark = readInt(sc, "Enter Student Mark: ");
+        String city = readText(sc, "Enter Student City: ");
+
+        String sql = "INSERT INTO student (id, name, mark, city) VALUES (?, ?, ?, ?)";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ps.setString(2, name);
+            ps.setInt(3, mark);
+            ps.setString(4, city);
+            int rows = ps.executeUpdate();
+            System.out.println("Record inserted successfully (rows affected: " + rows + ").");
+        }
+    }
+
+    private static void updateStudentMark(Connection conn, Scanner sc) throws SQLException {
+        System.out.println("\n--- 2. Update Student Mark ---");
+        int id = readInt(sc, "Enter Student ID to update: ");
+        int newMark = readInt(sc, "Enter New Mark: ");
+
+        String sql = "UPDATE student SET mark = ? WHERE id = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, newMark);
+            ps.setInt(2, id);
+            int rows = ps.executeUpdate();
+            if (rows &gt; 0) {
+                System.out.println("Mark updated successfully for ID " + id + ".");
+            } else {
+                System.out.println("No student found with ID " + id + ".");
+            }
+        }
+    }
+
+    private static void displayStudentById(Connection conn, Scanner sc) throws SQLException {
+        System.out.println("\n--- 3. Display Student Details by ID ---");
+        int id = readInt(sc, "Enter Student ID to search: ");
+
+        String sql = "SELECT id, name, mark, city FROM student WHERE id = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    System.out.printf("ID: %d | Name: %s | Mark: %d | City: %s%n",
+                            rs.getInt("id"),
+                            rs.getString("name"),
+                            rs.getInt("mark"),
+                            rs.getString("city"));
+                } else {
+                    System.out.println("No student found with ID " + id + ".");
+                }
+            }
+        }
+    }
+
+    private static void displayStudentsByCity(Connection conn, Scanner sc) throws SQLException {
+        System.out.println("\n--- 4. Display Students by City ---");
+        String city = readText(sc, "Enter City Name: ");
+
+        String sql = "SELECT id, name, mark, city FROM student WHERE city = ? ORDER BY id";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, city);
+            try (ResultSet rs = ps.executeQuery()) {
+                boolean found = false;
+                while (rs.next()) {
+                    found = true;
+                    System.out.printf("ID: %d | Name: %s | Mark: %d | City: %s%n",
+                            rs.getInt("id"),
+                            rs.getString("name"),
+                            rs.getInt("mark"),
+                            rs.getString("city"));
+                }
+                if (!found) {
+                    System.out.println("No students found from city: " + city);
+                }
+            }
+        }
+    }
+
+    private static void deleteStudentById(Connection conn, Scanner sc) throws SQLException {
+        System.out.println("\n--- 5. Delete Student Record by ID ---");
+        int id = readInt(sc, "Enter Student ID to delete: ");
+
+        String sql = "DELETE FROM student WHERE id = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            int rows = ps.executeUpdate();
+            if (rows &gt; 0) {
+                System.out.println("Student with ID " + id + " deleted successfully.");
+            } else {
+                System.out.println("No student found with ID " + id + ".");
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement();
+             Scanner sc = new Scanner(System.in)) {
+
+            stmt.executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS student ("
+                    + "id INT PRIMARY KEY, "
+                    + "name VARCHAR(50), "
+                    + "mark INT, "
+                    + "city VARCHAR(30))");
+
+            insertStudent(conn, sc);
+            updateStudentMark(conn, sc);
+            displayStudentById(conn, sc);
+            displayStudentsByCity(conn, sc);
+            deleteStudentById(conn, sc);
+
+        } catch (SQLException e) {
+            System.err.println("Database error: " + e.getMessage());
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Sample Console Output (Interactive Scanner Session)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . PreparedStatementOperations.java &amp;&amp; java -cp ".;mysql-connector-j-8.0.33.jar" com.java.jdbc.PreparedStatementOperations</span>
+--- 1. Insert Student Record ---
+Enter Student ID: 101
+Enter Student Name: Surya
+Enter Student Mark: 88
+Enter Student City: Chennai
+Record inserted successfully (rows affected: 1).
+
+--- 2. Update Student Mark ---
+Enter Student ID to update: 101
+Enter New Mark: 94
+Mark updated successfully for ID 101.
+
+--- 3. Display Student Details by ID ---
+Enter Student ID to search: 101
+ID: 101 | Name: Surya | Mark: 94 | City: Chennai
+
+--- 4. Display Students by City ---
+Enter City Name: Chennai
+ID: 101 | Name: Surya | Mark: 94 | City: Chennai
+
+--- 5. Delete Student Record by ID ---
+Enter Student ID to delete: 101
+Student with ID 101 deleted successfully.</div>
+      </div>
+    </div>
+
+    <!-- C. CALLABLESTATEMENT -->
+    <div id="callablestatement" class="program-view">
+      <div class="info-card">
+        <h2>Part C: Stored Procedures with CallableStatement</h2>
+        <p>Creates and invokes five MySQL stored procedures using <code>java.sql.CallableStatement</code>:</p>
+        <ul class="why-list">
+          <li><code>insert_student(IN p_id, IN p_name, IN p_mark, IN p_city)</code> — inserts a student.</li>
+          <li><code>update_student_mark(IN p_id, IN p_mark)</code> — updates student marks.</li>
+          <li><code>delete_student(IN p_id)</code> — deletes a student.</li>
+          <li><code>get_student_by_id(IN p_id)</code> — displays student details using an <code>IN</code> parameter.</li>
+          <li><code>get_student_mark(IN p_id, OUT p_mark)</code> — returns student marks using a registered <code>OUT</code> parameter (<code>Types.INTEGER</code>).</li>
+        </ul>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> CallableStatementOperations.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.jdbc</span>
+          <span class="tag"><i class="fa-solid fa-gears"></i> Stored Procedures (IN / OUT)</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> CallableStatementOperations.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-callablestatement')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="CallableStatementOperations.java" download="CallableStatementOperations.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-callablestatement" class="language-java">package com.java.jdbc;
+
+import java.sql.CallableStatement;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Types;
+
+public class CallableStatementOperations {
+
+    private static final String DB_URL =
+            System.getenv().getOrDefault("DB_URL", "jdbc:mysql://localhost:3306/studentdb");
+    private static final String DB_USER =
+            System.getenv().getOrDefault("DB_USER", "root");
+    private static final String DB_PASSWORD =
+            System.getenv().getOrDefault("DB_PASSWORD", "root");
+
+    private static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+    }
+
+    private static void setupSchemaAndProcedures(Connection conn) throws SQLException {
+        try (Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS student ("
+                    + "id INT PRIMARY KEY, "
+                    + "name VARCHAR(50), "
+                    + "mark INT, "
+                    + "city VARCHAR(30))");
+
+            // 1. Stored procedure to insert a student
+            stmt.execute("DROP PROCEDURE IF EXISTS insert_student");
+            stmt.execute(
+                    "CREATE PROCEDURE insert_student("
+                    + "IN p_id INT, IN p_name VARCHAR(50), IN p_mark INT, IN p_city VARCHAR(30)) "
+                    + "BEGIN "
+                    + "INSERT INTO student (id, name, mark, city) VALUES (p_id, p_name, p_mark, p_city); "
+                    + "END");
+
+            // 2. Stored procedure to update student marks
+            stmt.execute("DROP PROCEDURE IF EXISTS update_student_mark");
+            stmt.execute(
+                    "CREATE PROCEDURE update_student_mark(IN p_id INT, IN p_mark INT) "
+                    + "BEGIN "
+                    + "UPDATE student SET mark = p_mark WHERE id = p_id; "
+                    + "END");
+
+            // 3. Stored procedure to delete a student
+            stmt.execute("DROP PROCEDURE IF EXISTS delete_student");
+            stmt.execute(
+                    "CREATE PROCEDURE delete_student(IN p_id INT) "
+                    + "BEGIN "
+                    + "DELETE FROM student WHERE id = p_id; "
+                    + "END");
+
+            // 4. Stored procedure to display student details using IN parameter
+            stmt.execute("DROP PROCEDURE IF EXISTS get_student_by_id");
+            stmt.execute(
+                    "CREATE PROCEDURE get_student_by_id(IN p_id INT) "
+                    + "BEGIN "
+                    + "SELECT id, name, mark, city FROM student WHERE id = p_id; "
+                    + "END");
+
+            // 5. Stored procedure to return student marks using OUT parameter
+            stmt.execute("DROP PROCEDURE IF EXISTS get_student_mark");
+            stmt.execute(
+                    "CREATE PROCEDURE get_student_mark(IN p_id INT, OUT p_mark INT) "
+                    + "BEGIN "
+                    + "SELECT mark INTO p_mark FROM student WHERE id = p_id; "
+                    + "END");
+        }
+    }
+
+    public static void main(String[] args) {
+        try (Connection conn = getConnection()) {
+            setupSchemaAndProcedures(conn);
+
+            try (Statement cleanup = conn.createStatement()) {
+                cleanup.executeUpdate("DELETE FROM student WHERE id IN (201, 202)");
+            }
+
+            // 1. Call stored procedure to insert students
+            try (CallableStatement cs = conn.prepareCall("{call insert_student(?, ?, ?, ?)}")) {
+                cs.setInt(1, 201);
+                cs.setString(2, "Meera");
+                cs.setInt(3, 84);
+                cs.setString(4, "Chennai");
+                cs.execute();
+
+                cs.setInt(1, 202);
+                cs.setString(2, "Rohan");
+                cs.setInt(3, 76);
+                cs.setString(4, "Pune");
+                cs.execute();
+                System.out.println("1. Inserted students 201 (Meera) and 202 (Rohan) via insert_student.");
+            }
+
+            // 2. Call stored procedure to update student marks
+            try (CallableStatement cs = conn.prepareCall("{call update_student_mark(?, ?)}")) {
+                cs.setInt(1, 201);
+                cs.setInt(2, 93);
+                cs.execute();
+                System.out.println("2. Updated mark for ID 201 to 93 via update_student_mark.");
+            }
+
+            // 3. Call stored procedure to display student details using IN parameter
+            System.out.println("\n3. Student details for ID 201 (IN parameter):");
+            try (CallableStatement cs = conn.prepareCall("{call get_student_by_id(?)}")) {
+                cs.setInt(1, 201);
+                try (ResultSet rs = cs.executeQuery()) {
+                    if (rs.next()) {
+                        System.out.printf("ID: %d | Name: %s | Mark: %d | City: %s%n",
+                                rs.getInt("id"),
+                                rs.getString("name"),
+                                rs.getInt("mark"),
+                                rs.getString("city"));
+                    }
+                }
+            }
+
+            // 4. Call stored procedure to return student marks using OUT parameter
+            try (CallableStatement cs = conn.prepareCall("{call get_student_mark(?, ?)}")) {
+                cs.setInt(1, 201);
+                cs.registerOutParameter(2, Types.INTEGER);
+                cs.execute();
+                int mark = cs.getInt(2);
+                System.out.println("\n4. Returned mark for ID 201 (OUT parameter): " + mark);
+            }
+
+            // 5. Call stored procedure to delete a student
+            try (CallableStatement cs = conn.prepareCall("{call delete_student(?)}")) {
+                cs.setInt(1, 202);
+                cs.execute();
+                System.out.println("\n5. Deleted student with ID 202 via delete_student.");
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Database error: " + e.getMessage());
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Sample Console Output (MySQL Stored Procedures)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . CallableStatementOperations.java &amp;&amp; java -cp ".;mysql-connector-j-8.0.33.jar" com.java.jdbc.CallableStatementOperations</span>
+1. Inserted students 201 (Meera) and 202 (Rohan) via insert_student.
+2. Updated mark for ID 201 to 93 via update_student_mark.
+
+3. Student details for ID 201 (IN parameter):
+ID: 201 | Name: Meera | Mark: 93 | City: Chennai
+
+4. Returned mark for ID 201 (OUT parameter): 93
+
+5. Deleted student with ID 202 via delete_student.</div>
+      </div>
+    </div>
+
+    <!-- D. TRANSACTIONS & BATCH -->
+    <div id="transaction" class="program-view">
+      <div class="info-card">
+        <h2>Part D: Simple Transaction &amp; Batch Processing Assignments</h2>
+        <p>Demonstrates manual transaction control with <code>conn.setAutoCommit(false)</code>, savepoints, and JDBC batch execution:</p>
+        <ul class="why-list">
+          <li>Insert two student records using <code>commit()</code>.</li>
+          <li>Insert a record and <code>rollback()</code> the transaction.</li>
+          <li>Insert three records and rollback to a <code>Savepoint</code> (retaining the first record and discarding the next two).</li>
+          <li>Insert five records using batch processing (<code>addBatch()</code> &amp; <code>executeBatch()</code>).</li>
+          <li>Display the total number of students using <code>SELECT COUNT(*)</code>.</li>
+        </ul>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> TransactionOperations.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.jdbc</span>
+          <span class="tag"><i class="fa-solid fa-code-commit"></i> Commit / Rollback / Savepoint / Batch</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> TransactionOperations.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-transaction')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="TransactionOperations.java" download="TransactionOperations.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-transaction" class="language-java">package com.java.jdbc;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Savepoint;
+import java.sql.Statement;
+
+public class TransactionOperations {
+
+    private static final String DB_URL =
+            System.getenv().getOrDefault("DB_URL", "jdbc:mysql://localhost:3306/studentdb");
+    private static final String DB_USER =
+            System.getenv().getOrDefault("DB_USER", "root");
+    private static final String DB_PASSWORD =
+            System.getenv().getOrDefault("DB_PASSWORD", "root");
+
+    private static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+    }
+
+    private static void addRow(PreparedStatement ps, int id, String name, int mark, String city)
+            throws SQLException {
+        ps.setInt(1, id);
+        ps.setString(2, name);
+        ps.setInt(3, mark);
+        ps.setString(4, city);
+        ps.executeUpdate();
+    }
+
+    public static void main(String[] args) {
+        String insertSql = "INSERT INTO student (id, name, mark, city) VALUES (?, ?, ?, ?)";
+
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement()) {
+
+            stmt.executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS student ("
+                    + "id INT PRIMARY KEY, "
+                    + "name VARCHAR(50), "
+                    + "mark INT, "
+                    + "city VARCHAR(30))");
+            stmt.executeUpdate("DELETE FROM student WHERE id BETWEEN 301 AND 320");
+
+            conn.setAutoCommit(false);
+
+            // 1. Insert two student records using commit
+            try (PreparedStatement ps = conn.prepareStatement(insertSql)) {
+                addRow(ps, 301, "Ananya", 89, "Chennai");
+                addRow(ps, 302, "Vikram", 77, "Hyderabad");
+                conn.commit();
+                System.out.println("1. Committed 2 student records (IDs 301, 302).");
+            }
+
+            // 2. Insert a record and rollback the transaction
+            try (PreparedStatement ps = conn.prepareStatement(insertSql)) {
+                addRow(ps, 303, "TempStudent", 55, "Salem");
+                conn.rollback();
+                System.out.println("2. Inserted ID 303 and rolled back transaction (not saved).");
+            }
+
+            // 3. Insert three records and rollback to a savepoint
+            try (PreparedStatement ps = conn.prepareStatement(insertSql)) {
+                addRow(ps, 304, "Kavya", 92, "Madurai");
+                Savepoint sp = conn.setSavepoint("after_first_insert");
+
+                addRow(ps, 305, "Suresh", 64, "Trichy");
+                addRow(ps, 306, "Nisha", 71, "Erode");
+
+                conn.rollback(sp); // Undoes IDs 305 and 306, keeps ID 304
+                conn.commit();
+                System.out.println("3. Inserted 3 records, rolled back to savepoint (kept ID 304, discarded 305 &amp; 306).");
+            }
+
+            // 4. Insert five records using batch processing
+            try (PreparedStatement ps = conn.prepareStatement(insertSql)) {
+                Object[][] batchRows = {
+                    {307, "Harish", 84, "Bengaluru"},
+                    {308, "Lakshmi", 95, "Chennai"},
+                    {309, "Deepak", 68, "Mumbai"},
+                    {310, "Swathi", 90, "Coimbatore"},
+                    {311, "Nikhil", 81, "Kochi"}
+                };
+
+                for (Object[] row : batchRows) {
+                    ps.setInt(1, (int) row[0]);
+                    ps.setString(2, (String) row[1]);
+                    ps.setInt(3, (int) row[2]);
+                    ps.setString(4, (String) row[3]);
+                    ps.addBatch();
+                }
+
+                int[] results = ps.executeBatch();
+                conn.commit();
+                System.out.println("4. Batch processed " + results.length + " student records (IDs 307-311).");
+            }
+
+            // 5. Display the total number of students
+            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) AS total_students FROM student")) {
+                if (rs.next()) {
+                    System.out.println("\n5. Total number of students in table: " + rs.getInt("total_students"));
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Transaction failed: " + e.getMessage());
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Sample Console Output (MySQL Transactions)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . TransactionOperations.java &amp;&amp; java -cp ".;mysql-connector-j-8.0.33.jar" com.java.jdbc.TransactionOperations</span>
+1. Committed 2 student records (IDs 301, 302).
+2. Inserted ID 303 and rolled back transaction (not saved).
+3. Inserted 3 records, rolled back to savepoint (kept ID 304, discarded 305 &amp; 306).
+4. Batch processed 5 student records (IDs 307-311).
+
+5. Total number of students in table: 8</div>
+      </div>
+    </div>
+
+    <!-- SQL SCHEMA & PROCEDURES -->
+    <div id="sql" class="program-view">
+      <div class="info-card">
+        <h2>Database Schema &amp; Stored Procedures (student.sql)</h2>
+        <p>Defines the <code>studentdb</code> database, the <code>student</code> table (<code>id INT PRIMARY KEY, name VARCHAR(50), mark INT, city VARCHAR(30)</code>), and all five stored procedures used in Part C.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> student.sql</span>
+          <span class="tag"><i class="fa-solid fa-table"></i> TABLE student</span>
+          <span class="tag"><i class="fa-solid fa-gears"></i> 5 Stored Procedures</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-solid fa-database" style="color: #38bdf8;"></i> student.sql</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-sql')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="student.sql" download="student.sql" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .sql</a>
+          </div>
+        </div>
+        <pre><code id="code-sql" class="language-sql">-- JDBC Student Database Schema &amp; Stored Procedures
+CREATE DATABASE IF NOT EXISTS studentdb;
+USE studentdb;
+
+CREATE TABLE IF NOT EXISTS student (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    mark INT,
+    city VARCHAR(30)
+);
+
+-- ============================================================
+-- C. Stored Procedures for CallableStatement Assignment
+-- ============================================================
+DELIMITER //
+
+-- 1. Stored procedure to insert a student
+DROP PROCEDURE IF EXISTS insert_student //
+CREATE PROCEDURE insert_student(
+    IN p_id INT,
+    IN p_name VARCHAR(50),
+    IN p_mark INT,
+    IN p_city VARCHAR(30)
+)
+BEGIN
+    INSERT INTO student (id, name, mark, city)
+    VALUES (p_id, p_name, p_mark, p_city);
+END //
+
+-- 2. Stored procedure to update student marks
+DROP PROCEDURE IF EXISTS update_student_mark //
+CREATE PROCEDURE update_student_mark(
+    IN p_id INT,
+    IN p_mark INT
+)
+BEGIN
+    UPDATE student
+    SET mark = p_mark
+    WHERE id = p_id;
+END //
+
+-- 3. Stored procedure to delete a student
+DROP PROCEDURE IF EXISTS delete_student //
+CREATE PROCEDURE delete_student(
+    IN p_id INT
+)
+BEGIN
+    DELETE FROM student
+    WHERE id = p_id;
+END //
+
+-- 4. Stored procedure to display student details using IN parameter
+DROP PROCEDURE IF EXISTS get_student_by_id //
+CREATE PROCEDURE get_student_by_id(
+    IN p_id INT
+)
+BEGIN
+    SELECT id, name, mark, city
+    FROM student
+    WHERE id = p_id;
+END //
+
+-- 5. Stored procedure to return student marks using OUT parameter
+DROP PROCEDURE IF EXISTS get_student_mark //
+CREATE PROCEDURE get_student_mark(
+    IN p_id INT,
+    OUT p_mark INT
+)
+BEGIN
+    SELECT mark INTO p_mark
+    FROM student
+    WHERE id = p_id;
+END //
+
+DELIMITER ;</code></pre>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Surya | Java Backend Development • Java JDBC Assignment
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">Code copied to clipboard!</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.program-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetView = document.getElementById(tabId);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      const tabs = ['statement', 'preparedstatement', 'callablestatement', 'transaction', 'sql'];
+      const index = tabs.indexOf(tabId);
+      if (index !== -1 && buttons[index]) {
+        buttons[index].classList.add('active');
+      }
+
+      window.location.hash = tabId;
+    }
+
+    function copyCode(elementId) {
+      const codeElement = document.getElementById(elementId);
+      if (codeElement) {
+        navigator.clipboard.writeText(codeElement.innerText).then(() => {
+          showToast('Code copied to clipboard!');
+        }).catch(err => {
+          showToast('Failed to copy code.');
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    function handleRoute() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const fileParam = urlParams.get('file');
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const target = fileParam ? fileParam.toLowerCase() : hash;
+
+      const validTabs = ['statement', 'preparedstatement', 'callablestatement', 'transaction', 'sql'];
+      if (target && validTabs.includes(target)) {
+        switchTab(target);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', handleRoute);
+    window.addEventListener('hashchange', handleRoute);
+  </script>
+</body>
+</html>

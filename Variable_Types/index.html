@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Java Variable Types Assignment | Surya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+      background: #2563eb;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+    .nav-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+    }
+    .header-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .header-card h1 {
+      font-size: 32px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    .header-card p {
+      color: #94a3b8;
+      font-size: 16px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .tabs-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: white;
+      border-color: #60a5fa;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    }
+    .program-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .program-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .info-card {
+      background: rgba(30, 41, 59, 0.7);
+      border-left: 4px solid #3b82f6;
+      border-radius: 12px;
+      padding: 20px 25px;
+      margin-bottom: 25px;
+    }
+    .info-card h2 {
+      font-size: 20px;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .info-card p {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .info-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tag {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .code-window {
+      background: #1e1e1e;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    .window-header {
+      background: #2d3748;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #475569;
+    }
+    .window-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+    .file-name {
+      font-family: 'Fira Code', monospace;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .window-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .action-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .action-btn:hover {
+      background: #2563eb;
+    }
+    .action-btn.secondary {
+      background: #475569;
+    }
+    .action-btn.secondary:hover {
+      background: #64748b;
+    }
+    pre[class*="language-"] {
+      margin: 0 !important;
+      padding: 20px !important;
+      background: #1e1e1e !important;
+      font-family: 'Fira Code', monospace !important;
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    code[class*="language-"] {
+      font-family: 'Fira Code', monospace !important;
+    }
+    .terminal-window {
+      background: #090d16;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .terminal-header {
+      background: #111827;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-bottom: 1px solid #1f2937;
+    }
+    .terminal-body {
+      padding: 18px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #4ade80;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .terminal-prompt {
+      color: #60a5fa;
+    }
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index/main.html" class="nav-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to All Projects
+      </a>
+      <a href="../index.html" class="nav-btn">
+        <i class="fa-solid fa-house"></i> Portfolio Home
+      </a>
+    </div>
+
+    <div class="header-card">
+      <h1><i class="fa-brands fa-java"></i> Java Variable Types Assignments</h1>
+      <p>Separated Java tasks demonstrating Instance Variables (Student Registration), Static Variables (Employee Counter), and Local Variables (Electricity Bill Calculator).</p>
+    </div>
+
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" onclick="switchTab('studentregistration')">
+        <i class="fa-solid fa-user-graduate"></i> 1. Student Registration
+      </button>
+      <button class="tab-btn" onclick="switchTab('employeecounter')">
+        <i class="fa-solid fa-users"></i> 2. Employee Counter
+      </button>
+      <button class="tab-btn" onclick="switchTab('electricitybillcalculator')">
+        <i class="fa-solid fa-bolt"></i> 3. Electricity Bill
+      </button>
+    </div>
+
+    <div id="studentregistration" class="program-view active">
+      <div class="info-card">
+        <h2>Task 1: Instance Variables — Student Registration</h2>
+        <p><strong>Task:</strong> Register three students with roll numbers and names, then display each student's details.</p>
+        <p><strong>Concept:</strong> Instance variables (<code>name</code>, <code>rollNo</code>) belong to each separate <code>Student</code> object instance.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> StudentRegistration.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Instance Variables</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> this Keyword</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> StudentRegistration.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-studentregistration')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="StudentRegistration.java" download="StudentRegistration.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-studentregistration" class="language-java">package others2;
+
+class Student {
+
+    String name;
+    int rollNo;
+
+    void register(String name, int rollNo) {
+        this.name = name;
+        this.rollNo = rollNo;
+    }
+
+    void display() {
+        System.out.println(&quot;Roll No: &quot; + rollNo + &quot;, Name: &quot; + name);
+    }
+}
+
+public class StudentRegistration {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+        Student s2 = new Student();
+        Student s3 = new Student();
+
+        s1.register(&quot;Kim Min-jun&quot;, 101);
+        s2.register(&quot;Park Seo-jun&quot;, 102);
+        s3.register(&quot;Lee Ji-hoon&quot;, 103);
+
+        s1.display();
+        s2.display();
+        s3.display();
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . StudentRegistration.java &amp;&amp; java others2.StudentRegistration</span>
+Roll No: 101, Name: Kim Min-jun
+Roll No: 102, Name: Park Seo-jun
+Roll No: 103, Name: Lee Ji-hoon</div>
+      </div>
+    </div>
+
+    <div id="employeecounter" class="program-view">
+      <div class="info-card">
+        <h2>Task 2: Static Variable — Employee Counter</h2>
+        <p><strong>Task:</strong> Register employees and track the total number of employees created across all instances.</p>
+        <p><strong>Concept:</strong> Static variable (<code>static int count = 0</code>) is shared across all <code>Employee</code> objects to track total registrations.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> EmployeeCounter.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Static Variables</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Instance Variables</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> EmployeeCounter.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-employeecounter')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="EmployeeCounter.java" download="EmployeeCounter.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-employeecounter" class="language-java">package others2;
+
+class Employee {
+
+    static int count = 0;
+
+    int id;
+    String name;
+
+    void register(int id, String name) {
+        this.id = id;
+        this.name = name;
+        count++;
+    }
+
+    void display() {
+        System.out.println(&quot;ID: &quot; + id + &quot;, Name: &quot; + name);
+    }
+}
+
+public class EmployeeCounter {
+
+    public static void main(String[] args) {
+
+        Employee e1 = new Employee();
+        Employee e2 = new Employee();
+        Employee e3 = new Employee();
+
+        e1.register(101, &quot;Kim Taehyung&quot;);
+        e2.register(102, &quot;Park Jimin&quot;);
+        e3.register(103, &quot;Jeon Jungkook&quot;);
+
+        e1.display();
+        e2.display();
+        e3.display();
+
+        System.out.println(&quot;Total Employees Created: &quot; + Employee.count);
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . EmployeeCounter.java &amp;&amp; java others2.EmployeeCounter</span>
+ID: 101, Name: Kim Taehyung
+ID: 102, Name: Park Jimin
+ID: 103, Name: Jeon Jungkook
+Total Employees Created: 3</div>
+      </div>
+    </div>
+
+    <div id="electricitybillcalculator" class="program-view">
+      <div class="info-card">
+        <h2>Task 3: Local Variables — Electricity Bill Calculator</h2>
+        <p><strong>Task:</strong> Calculate electricity bills for 80, 150, and 250 units using progressive slab rates.</p>
+        <p><strong>Concept:</strong> Local variable (<code>double bill</code>) and parameter (<code>int units</code>) scoped inside <code>calculateBill()</code>.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> ElectricityBillCalculator.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Local Variables</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Conditional Slabs</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> ElectricityBillCalculator.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-electricitybillcalculator')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="ElectricityBillCalculator.java" download="ElectricityBillCalculator.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-electricitybillcalculator" class="language-java">package others2;
+
+class ElectricityBill {
+
+    void calculateBill(int units) {
+
+        double bill;
+
+        if (units &lt;= 100) {
+            bill = units * 2;
+        } else if (units &lt;= 200) {
+            bill = (100 * 2) + ((units - 100) * 3);
+        } else {
+            bill = (100 * 2) + (100 * 3) + ((units - 200) * 5);
+        }
+
+        System.out.println(&quot;Units: &quot; + units + &quot; | Bill: Rs. &quot; + bill);
+    }
+}
+
+public class ElectricityBillCalculator {
+
+    public static void main(String[] args) {
+
+        ElectricityBill eb = new ElectricityBill();
+
+        eb.calculateBill(80);
+        eb.calculateBill(150);
+        eb.calculateBill(250);
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . ElectricityBillCalculator.java &amp;&amp; java others2.ElectricityBillCalculator</span>
+Units: 80 | Bill: Rs. 160.0
+Units: 150 | Bill: Rs. 350.0
+Units: 250 | Bill: Rs. 750.0</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Surya | Java Backend Development • Java Variable Types Assignment
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">Code copied to clipboard!</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script>
+    const tabs = ["studentregistration", "employeecounter", "electricitybillcalculator"];
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.program-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetView = document.getElementById(tabId);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      const index = tabs.indexOf(tabId);
+      if (index !== -1 && buttons[index]) {
+        buttons[index].classList.add('active');
+      }
+
+      window.location.hash = tabId;
+    }
+
+    function copyCode(elementId) {
+      const codeElement = document.getElementById(elementId);
+      if (codeElement) {
+        navigator.clipboard.writeText(codeElement.innerText).then(() => {
+          showToast('Code copied to clipboard!');
+        }).catch(() => {
+          showToast('Failed to copy code.');
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    function handleRoute() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const fileParam = urlParams.get('file');
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const target = fileParam ? fileParam.toLowerCase() : hash;
+
+      if (target && tabs.includes(target)) {
+        switchTab(target);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', handleRoute);
+    window.addEventListener('hashchange', handleRoute);
+  </script>
+</body>
+</html>

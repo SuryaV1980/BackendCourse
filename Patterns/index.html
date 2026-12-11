@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Java Pattern Programs | Surya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+      background: #2563eb;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+    .nav-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+    }
+    .header-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .header-card h1 {
+      font-size: 32px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    .header-card p {
+      color: #94a3b8;
+      font-size: 16px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .tabs-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: white;
+      border-color: #60a5fa;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    }
+    .program-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .program-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .info-card {
+      background: rgba(30, 41, 59, 0.7);
+      border-left: 4px solid #3b82f6;
+      border-radius: 12px;
+      padding: 20px 25px;
+      margin-bottom: 25px;
+    }
+    .info-card h2 {
+      font-size: 20px;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .info-card p {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .info-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tag {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .code-window {
+      background: #1e1e1e;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    .window-header {
+      background: #2d3748;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #475569;
+    }
+    .window-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+    .file-name {
+      font-family: 'Fira Code', monospace;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .window-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .action-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .action-btn:hover {
+      background: #2563eb;
+    }
+    .action-btn.secondary {
+      background: #475569;
+    }
+    .action-btn.secondary:hover {
+      background: #64748b;
+    }
+    pre[class*="language-"] {
+      margin: 0 !important;
+      padding: 20px !important;
+      background: #1e1e1e !important;
+      font-family: 'Fira Code', monospace !important;
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    code[class*="language-"] {
+      font-family: 'Fira Code', monospace !important;
+    }
+    .terminal-window {
+      background: #090d16;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .terminal-header {
+      background: #111827;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-bottom: 1px solid #1f2937;
+    }
+    .terminal-body {
+      padding: 18px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #4ade80;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .terminal-prompt {
+      color: #60a5fa;
+    }
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index/main.html" class="nav-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to All Projects
+      </a>
+      <a href="../index.html" class="nav-btn">
+        <i class="fa-solid fa-house"></i> Portfolio Home
+      </a>
+    </div>
+
+    <div class="header-card">
+      <h1><i class="fa-brands fa-java"></i> Java Pattern Assignments (20 Patterns)</h1>
+      <p>All 20 Java pattern tasks separated into individual runnable classes by Surya. Includes hollow shapes, number triangles, pyramids, diamond, butterfly, K-pattern, and mirror triangles.</p>
+    </div>
+
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" onclick="switchTab('squarehollow')">
+        <i class="fa-solid fa-shapes"></i> 1. Square Hollow
+      </button>
+      <button class="tab-btn" onclick="switchTab('numbertriangular')">
+        <i class="fa-solid fa-shapes"></i> 2. Number Triangular
+      </button>
+      <button class="tab-btn" onclick="switchTab('numberincpyramid')">
+        <i class="fa-solid fa-shapes"></i> 3. Num Increasing Pyramid
+      </button>
+      <button class="tab-btn" onclick="switchTab('numberincrevpyramid')">
+        <i class="fa-solid fa-shapes"></i> 4. Num Reverse Pyramid
+      </button>
+      <button class="tab-btn" onclick="switchTab('numberchangingpyramid')">
+        <i class="fa-solid fa-shapes"></i> 5. Num Changing Pyramid
+      </button>
+      <button class="tab-btn" onclick="switchTab('zeroonetriangle')">
+        <i class="fa-solid fa-shapes"></i> 6. Zero-One Triangle
+      </button>
+      <button class="tab-btn" onclick="switchTab('palindrometriangular')">
+        <i class="fa-solid fa-shapes"></i> 7. Palindrome Triangular
+      </button>
+      <button class="tab-btn" onclick="switchTab('rhombus')">
+        <i class="fa-solid fa-shapes"></i> 8. Rhombus Pattern
+      </button>
+      <button class="tab-btn" onclick="switchTab('diamond')">
+        <i class="fa-solid fa-shapes"></i> 9. Diamond Pattern
+      </button>
+      <button class="tab-btn" onclick="switchTab('butterfly')">
+        <i class="fa-solid fa-shapes"></i> 10. Butterfly Star
+      </button>
+      <button class="tab-btn" onclick="switchTab('squarefill')">
+        <i class="fa-solid fa-shapes"></i> 11. Square Fill
+      </button>
+      <button class="tab-btn" onclick="switchTab('righthalf')">
+        <i class="fa-solid fa-shapes"></i> 12. Right Half Pyramid
+      </button>
+      <button class="tab-btn" onclick="switchTab('revrighthalf')">
+        <i class="fa-solid fa-shapes"></i> 13. Rev Right Half Pyramid
+      </button>
+      <button class="tab-btn" onclick="switchTab('lefthalf')">
+        <i class="fa-solid fa-shapes"></i> 14. Left Half Pyramid
+      </button>
+      <button class="tab-btn" onclick="switchTab('revlefthalf')">
+        <i class="fa-solid fa-shapes"></i> 15. Rev Left Half Pyramid
+      </button>
+      <button class="tab-btn" onclick="switchTab('kpattern')">
+        <i class="fa-solid fa-shapes"></i> 16. K Pattern
+      </button>
+      <button class="tab-btn" onclick="switchTab('trianglestar')">
+        <i class="fa-solid fa-shapes"></i> 17. Triangle Star
+      </button>
+      <button class="tab-btn" onclick="switchTab('revnumbertriangle')">
+        <i class="fa-solid fa-shapes"></i> 18. Rev Number Triangle
+      </button>
+      <button class="tab-btn" onclick="switchTab('mirrorimagetriangle')">
+        <i class="fa-solid fa-shapes"></i> 19. Mirror Image Triangle
+      </button>
+      <button class="tab-btn" onclick="switchTab('hollowtriangle')">
+        <i class="fa-solid fa-shapes"></i> 20. Hollow Triangle
+      </button>
+    </div>
+
+    <div id="squarehollow" class="program-view active">
+      <div class="info-card">
+        <h2>1. Square Hollow Pattern</h2>
+        <p><strong>Task:</strong> Print an n x n hollow square using nested loops.</p>
+        <p><strong>Concept:</strong> Conditional border printing (i == 1, i == n, j == 1, j == n).</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> SquareHollowPattern.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> SquareHollowPattern.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-squarehollow')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="SquareHollowPattern.java" download="SquareHollowPattern.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-squarehollow" class="language-java">package others2;
+
+public class SquareHollowPattern {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 1. Square Hollow Pattern
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= n; j++) {
+                if (i == 1 || i == n || j == 1 || j == n) {
+                    System.out.print(&quot;* &quot;);
+                } else {
+                    System.out.print(&quot;  &quot;);
+                }
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . SquareHollowPattern.java &amp;&amp; java others2.SquareHollowPattern</span>
+* * * * * 
+*       * 
+*       * 
+*       * 
+* * * * * </div>
+      </div>
+    </div>
+
+    <div id="numbertriangular" class="program-view">
+      <div class="info-card">
+        <h2>2. Number Triangular</h2>
+        <p><strong>Task:</strong> Print a triangle where each row repeats its row number.</p>
+        <p><strong>Concept:</strong> Nested for loops printing row index i.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> NumberTriangular.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> NumberTriangular.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-numbertriangular')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="NumberTriangular.java" download="NumberTriangular.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-numbertriangular" class="language-java">package others2;
+
+public class NumberTriangular {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 2. Number Triangular
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(i + &quot; &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . NumberTriangular.java &amp;&amp; java others2.NumberTriangular</span>
+1 
+2 2 
+3 3 3 
+4 4 4 4 
+5 5 5 5 5 </div>
+      </div>
+    </div>
+
+    <div id="numberincpyramid" class="program-view">
+      <div class="info-card">
+        <h2>3. Number Increasing Pyramid</h2>
+        <p><strong>Task:</strong> Print numbers 1..i in each row i.</p>
+        <p><strong>Concept:</strong> Nested for loops printing column index j.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> NumberIncreasingPyramid.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> NumberIncreasingPyramid.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-numberincpyramid')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="NumberIncreasingPyramid.java" download="NumberIncreasingPyramid.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-numberincpyramid" class="language-java">package others2;
+
+public class NumberIncreasingPyramid {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 3. Number Increasing Pyramid
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(j + &quot; &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . NumberIncreasingPyramid.java &amp;&amp; java others2.NumberIncreasingPyramid</span>
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+1 2 3 4 5 </div>
+      </div>
+    </div>
+
+    <div id="numberincrevpyramid" class="program-view">
+      <div class="info-card">
+        <h2>4. Number Increasing Reverse Pyramid</h2>
+        <p><strong>Task:</strong> Print decreasing rows from n down to 1 with numbers 1..i.</p>
+        <p><strong>Concept:</strong> Outer loop decrements from n to 1.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> NumberIncreasingReversePyramid.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> NumberIncreasingReversePyramid.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-numberincrevpyramid')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="NumberIncreasingReversePyramid.java" download="NumberIncreasingReversePyramid.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-numberincrevpyramid" class="language-java">package others2;
+
+public class NumberIncreasingReversePyramid {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 4. Number Increasing Reverse Pyramid
+        for (int i = n; i &gt;= 1; i--) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(j + &quot; &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . NumberIncreasingReversePyramid.java &amp;&amp; java others2.NumberIncreasingReversePyramid</span>
+1 2 3 4 5 
+1 2 3 4 
+1 2 3 
+1 2 
+1 </div>
+      </div>
+    </div>
+
+    <div id="numberchangingpyramid" class="program-view">
+      <div class="info-card">
+        <h2>5. Number Changing Pyramid</h2>
+        <p><strong>Task:</strong> Print Floyd's triangle with continuously incrementing numbers.</p>
+        <p><strong>Concept:</strong> External counter variable num incremented on each print.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> NumberChangingPyramid.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> NumberChangingPyramid.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-numberchangingpyramid')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="NumberChangingPyramid.java" download="NumberChangingPyramid.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-numberchangingpyramid" class="language-java">package others2;
+
+public class NumberChangingPyramid {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 5. Number Changing Pyramid
+        int num = 1;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(num++ + &quot; &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . NumberChangingPyramid.java &amp;&amp; java others2.NumberChangingPyramid</span>
+1 
+2 3 
+4 5 6 
+7 8 9 10 
+11 12 13 14 15 </div>
+      </div>
+    </div>
+
+    <div id="zeroonetriangle" class="program-view">
+      <div class="info-card">
+        <h2>6. Zero-One Triangle</h2>
+        <p><strong>Task:</strong> Print alternating 1s and 0s in triangular form.</p>
+        <p><strong>Concept:</strong> Parity check (i + j) % 2 == 0.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> ZeroOneTriangle.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> ZeroOneTriangle.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-zeroonetriangle')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="ZeroOneTriangle.java" download="ZeroOneTriangle.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-zeroonetriangle" class="language-java">package others2;
+
+public class ZeroOneTriangle {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 6. Zero-One Triangle
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                if ((i + j) % 2 == 0) {
+                    System.out.print(&quot;1 &quot;);
+                } else {
+                    System.out.print(&quot;0 &quot;);
+                }
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . ZeroOneTriangle.java &amp;&amp; java others2.ZeroOneTriangle</span>
+1 
+0 1 
+1 0 1 
+0 1 0 1 
+1 0 1 0 1 </div>
+      </div>
+    </div>
+
+    <div id="palindrometriangular" class="program-view">
+      <div class="info-card">
+        <h2>7. Palindrome Triangular</h2>
+        <p><strong>Task:</strong> Print a centered palindrome number pyramid.</p>
+        <p><strong>Concept:</strong> Leading spaces followed by descending j..1 and ascending 2..i loops.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> PalindromeTriangular.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> PalindromeTriangular.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-palindrometriangular')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="PalindromeTriangular.java" download="PalindromeTriangular.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-palindrometriangular" class="language-java">package others2;
+
+public class PalindromeTriangular {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 7. Palindrome Triangular
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt;= n - i; s++) {
+                System.out.print(&quot;  &quot;);
+            }
+            for (int j = i; j &gt;= 1; j--) {
+                System.out.print(j + &quot; &quot;);
+            }
+            for (int j = 2; j &lt;= i; j++) {
+                System.out.print(j + &quot; &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . PalindromeTriangular.java &amp;&amp; java others2.PalindromeTriangular</span>
+        1 
+      2 1 2 
+    3 2 1 2 3 
+  4 3 2 1 2 3 4 
+5 4 3 2 1 2 3 4 5 </div>
+      </div>
+    </div>
+
+    <div id="rhombus" class="program-view">
+      <div class="info-card">
+        <h2>8. Rhombus Pattern</h2>
+        <p><strong>Task:</strong> Print a tilted n x n star rhombus.</p>
+        <p><strong>Concept:</strong> Increasing leading spaces (i - 1) before n stars.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> RhombusPattern.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> RhombusPattern.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-rhombus')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="RhombusPattern.java" download="RhombusPattern.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-rhombus" class="language-java">package others2;
+
+public class RhombusPattern {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 8. Rhombus Pattern
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt; i; s++) {
+                System.out.print(&quot; &quot;);
+            }
+            for (int j = 1; j &lt;= n; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . RhombusPattern.java &amp;&amp; java others2.RhombusPattern</span>
+* * * * * 
+ * * * * * 
+  * * * * * 
+   * * * * * 
+    * * * * * </div>
+      </div>
+    </div>
+
+    <div id="diamond" class="program-view">
+      <div class="info-card">
+        <h2>9. Diamond Pattern</h2>
+        <p><strong>Task:</strong> Print a symmetric star diamond of height 2n - 1.</p>
+        <p><strong>Concept:</strong> Upper pyramid (1..n) mirrored by lower inverted pyramid (n-1..1).</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> DiamondPattern.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> DiamondPattern.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-diamond')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="DiamondPattern.java" download="DiamondPattern.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-diamond" class="language-java">package others2;
+
+public class DiamondPattern {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 9. Diamond Pattern
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt;= n - i; s++) {
+                System.out.print(&quot; &quot;);
+            }
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+
+        for (int i = n - 1; i &gt;= 1; i--) {
+            for (int s = 1; s &lt;= n - i; s++) {
+                System.out.print(&quot; &quot;);
+            }
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . DiamondPattern.java &amp;&amp; java others2.DiamondPattern</span>
+    * 
+   * * 
+  * * * 
+ * * * * 
+* * * * * 
+ * * * * 
+  * * * 
+   * * 
+    * </div>
+      </div>
+    </div>
+
+    <div id="butterfly" class="program-view">
+      <div class="info-card">
+        <h2>10. Butterfly Star Pattern</h2>
+        <p><strong>Task:</strong> Print a symmetric butterfly star pattern.</p>
+        <p><strong>Concept:</strong> Left stars + 2*(n-i) double-spaces + right stars for upper and lower halves.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> ButterflyStarPattern.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> ButterflyStarPattern.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-butterfly')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="ButterflyStarPattern.java" download="ButterflyStarPattern.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-butterfly" class="language-java">package others2;
+
+public class ButterflyStarPattern {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 10. Butterfly Star Pattern
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            for (int s = 1; s &lt;= 2 * (n - i); s++) {
+                System.out.print(&quot;  &quot;);
+            }
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+
+        for (int i = n - 1; i &gt;= 1; i--) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            for (int s = 1; s &lt;= 2 * (n - i); s++) {
+                System.out.print(&quot;  &quot;);
+            }
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . ButterflyStarPattern.java &amp;&amp; java others2.ButterflyStarPattern</span>
+*                 * 
+* *             * * 
+* * *         * * * 
+* * * *     * * * * 
+* * * * * * * * * * 
+* * * *     * * * * 
+* * *         * * * 
+* *             * * 
+*                 * </div>
+      </div>
+    </div>
+
+    <div id="squarefill" class="program-view">
+      <div class="info-card">
+        <h2>11. Square Fill Pattern</h2>
+        <p><strong>Task:</strong> Print a solid n x n star square.</p>
+        <p><strong>Concept:</strong> Uniform nested loops from 1 to n.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> SquareFillPattern.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> SquareFillPattern.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-squarefill')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="SquareFillPattern.java" download="SquareFillPattern.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-squarefill" class="language-java">package others2;
+
+public class SquareFillPattern {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 11. Square Fill Pattern
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= n; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . SquareFillPattern.java &amp;&amp; java others2.SquareFillPattern</span>
+* * * * * 
+* * * * * 
+* * * * * 
+* * * * * 
+* * * * * </div>
+      </div>
+    </div>
+
+    <div id="righthalf" class="program-view">
+      <div class="info-card">
+        <h2>12. Right Half Pyramid</h2>
+        <p><strong>Task:</strong> Print a left-aligned right-half star pyramid.</p>
+        <p><strong>Concept:</strong> Row i prints i stars.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> RightHalfPyramid.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> RightHalfPyramid.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-righthalf')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="RightHalfPyramid.java" download="RightHalfPyramid.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-righthalf" class="language-java">package others2;
+
+public class RightHalfPyramid {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 12. Right Half Pyramid
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . RightHalfPyramid.java &amp;&amp; java others2.RightHalfPyramid</span>
+* 
+* * 
+* * * 
+* * * * 
+* * * * * </div>
+      </div>
+    </div>
+
+    <div id="revrighthalf" class="program-view">
+      <div class="info-card">
+        <h2>13. Reverse Right Half Pyramid</h2>
+        <p><strong>Task:</strong> Print an inverted left-aligned star pyramid.</p>
+        <p><strong>Concept:</strong> Outer loop decrements from n to 1.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> ReverseRightHalfPyramid.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> ReverseRightHalfPyramid.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-revrighthalf')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="ReverseRightHalfPyramid.java" download="ReverseRightHalfPyramid.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-revrighthalf" class="language-java">package others2;
+
+public class ReverseRightHalfPyramid {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 13. Reverse Right Half Pyramid
+        for (int i = n; i &gt;= 1; i--) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . ReverseRightHalfPyramid.java &amp;&amp; java others2.ReverseRightHalfPyramid</span>
+* * * * * 
+* * * * 
+* * * 
+* * 
+* </div>
+      </div>
+    </div>
+
+    <div id="lefthalf" class="program-view">
+      <div class="info-card">
+        <h2>14. Left Half Pyramid</h2>
+        <p><strong>Task:</strong> Print a right-aligned star pyramid.</p>
+        <p><strong>Concept:</strong> Leading double-spaces (n - i) before i stars.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> LeftHalfPyramid.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> LeftHalfPyramid.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-lefthalf')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="LeftHalfPyramid.java" download="LeftHalfPyramid.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-lefthalf" class="language-java">package others2;
+
+public class LeftHalfPyramid {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 14. Left Half Pyramid
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt;= n - i; s++) {
+                System.out.print(&quot;  &quot;);
+            }
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . LeftHalfPyramid.java &amp;&amp; java others2.LeftHalfPyramid</span>
+        * 
+      * * 
+    * * * 
+  * * * * 
+* * * * * </div>
+      </div>
+    </div>
+
+    <div id="revlefthalf" class="program-view">
+      <div class="info-card">
+        <h2>15. Reverse Left Half Pyramid</h2>
+        <p><strong>Task:</strong> Print an inverted right-aligned star pyramid.</p>
+        <p><strong>Concept:</strong> Outer loop decrements while leading double-spaces increase.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> ReverseLeftHalfPyramid.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> ReverseLeftHalfPyramid.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-revlefthalf')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="ReverseLeftHalfPyramid.java" download="ReverseLeftHalfPyramid.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-revlefthalf" class="language-java">package others2;
+
+public class ReverseLeftHalfPyramid {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 15. Reverse Left Half Pyramid
+        for (int i = n; i &gt;= 1; i--) {
+            for (int s = 1; s &lt;= n - i; s++) {
+                System.out.print(&quot;  &quot;);
+            }
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . ReverseLeftHalfPyramid.java &amp;&amp; java others2.ReverseLeftHalfPyramid</span>
+* * * * * 
+  * * * * 
+    * * * 
+      * * 
+        * </div>
+      </div>
+    </div>
+
+    <div id="kpattern" class="program-view">
+      <div class="info-card">
+        <h2>16. K Pattern</h2>
+        <p><strong>Task:</strong> Print a K-shaped star pattern.</p>
+        <p><strong>Concept:</strong> Inverted pyramid (n..1) followed by ascending pyramid (2..n).</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> KPattern.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> KPattern.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-kpattern')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="KPattern.java" download="KPattern.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-kpattern" class="language-java">package others2;
+
+public class KPattern {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 16. K Pattern
+        for (int i = n; i &gt;= 1; i--) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+
+        for (int i = 2; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . KPattern.java &amp;&amp; java others2.KPattern</span>
+* * * * * 
+* * * * 
+* * * 
+* * 
+* 
+* * 
+* * * 
+* * * * 
+* * * * * </div>
+      </div>
+    </div>
+
+    <div id="trianglestar" class="program-view">
+      <div class="info-card">
+        <h2>17. Triangle Star Pattern</h2>
+        <p><strong>Task:</strong> Print a centered equilateral star triangle.</p>
+        <p><strong>Concept:</strong> Leading single-spaces (n - i) before i spaced stars.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> TriangleStarPattern.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> TriangleStarPattern.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-trianglestar')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="TriangleStarPattern.java" download="TriangleStarPattern.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-trianglestar" class="language-java">package others2;
+
+public class TriangleStarPattern {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 17. Triangle Star Pattern
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt;= n - i; s++) {
+                System.out.print(&quot; &quot;);
+            }
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;* &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . TriangleStarPattern.java &amp;&amp; java others2.TriangleStarPattern</span>
+    * 
+   * * 
+  * * * 
+ * * * * 
+* * * * * </div>
+      </div>
+    </div>
+
+    <div id="revnumbertriangle" class="program-view">
+      <div class="info-card">
+        <h2>18. Reverse Number Triangle Pattern</h2>
+        <p><strong>Task:</strong> Print an inverted centered number triangle from i to n.</p>
+        <p><strong>Concept:</strong> Leading spaces (i - 1) and inner loop j from i to n.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> ReverseNumberTrianglePattern.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> ReverseNumberTrianglePattern.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-revnumbertriangle')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="ReverseNumberTrianglePattern.java" download="ReverseNumberTrianglePattern.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-revnumbertriangle" class="language-java">package others2;
+
+public class ReverseNumberTrianglePattern {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 18. Reverse Number Triangle Pattern
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt; i; s++) {
+                System.out.print(&quot; &quot;);
+            }
+            for (int j = i; j &lt;= n; j++) {
+                System.out.print(j + &quot; &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . ReverseNumberTrianglePattern.java &amp;&amp; java others2.ReverseNumberTrianglePattern</span>
+1 2 3 4 5 
+ 2 3 4 5 
+  3 4 5 
+   4 5 
+    5 </div>
+      </div>
+    </div>
+
+    <div id="mirrorimagetriangle" class="program-view">
+      <div class="info-card">
+        <h2>19. Mirror Image Triangle Pattern</h2>
+        <p><strong>Task:</strong> Print an hourglass mirror image number triangle.</p>
+        <p><strong>Concept:</strong> Inverted number triangle (1..n) followed by upright reflection (n-1..1).</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> MirrorImageTrianglePattern.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> MirrorImageTrianglePattern.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-mirrorimagetriangle')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="MirrorImageTrianglePattern.java" download="MirrorImageTrianglePattern.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-mirrorimagetriangle" class="language-java">package others2;
+
+public class MirrorImageTrianglePattern {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 19. Mirror Image Triangle Pattern
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt; i; s++) {
+                System.out.print(&quot; &quot;);
+            }
+            for (int j = i; j &lt;= n; j++) {
+                System.out.print(j + &quot; &quot;);
+            }
+            System.out.println();
+        }
+
+        for (int i = n - 1; i &gt;= 1; i--) {
+            for (int s = 1; s &lt; i; s++) {
+                System.out.print(&quot; &quot;);
+            }
+            for (int j = i; j &lt;= n; j++) {
+                System.out.print(j + &quot; &quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . MirrorImageTrianglePattern.java &amp;&amp; java others2.MirrorImageTrianglePattern</span>
+1 2 3 4 5 
+ 2 3 4 5 
+  3 4 5 
+   4 5 
+    5 
+   4 5 
+  3 4 5 
+ 2 3 4 5 
+1 2 3 4 5 </div>
+      </div>
+    </div>
+
+    <div id="hollowtriangle" class="program-view">
+      <div class="info-card">
+        <h2>20. Hollow Triangle Pattern</h2>
+        <p><strong>Task:</strong> Print a centered hollow star triangle.</p>
+        <p><strong>Concept:</strong> Boundary checks k == 1, k == 2*i - 1, and spaced base (i == n && k % 2 == 1).</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> HollowTrianglePattern.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Nested Loops</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Pattern Printing</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> HollowTrianglePattern.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-hollowtriangle')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="HollowTrianglePattern.java" download="HollowTrianglePattern.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-hollowtriangle" class="language-java">package others2;
+
+public class HollowTrianglePattern {
+
+    public static void main(String[] args) {
+
+        int n = 5;
+
+        // 20. Hollow Triangle Pattern
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt;= n - i; s++) {
+                System.out.print(&quot; &quot;);
+            }
+            for (int k = 1; k &lt;= 2 * i - 1; k++) {
+                if (k == 1 || k == 2 * i - 1 || (i == n &amp;&amp; k % 2 == 1)) {
+                    System.out.print(&quot;*&quot;);
+                } else {
+                    System.out.print(&quot; &quot;);
+                }
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (n = 5)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . HollowTrianglePattern.java &amp;&amp; java others2.HollowTrianglePattern</span>
+    *
+   * *
+  *   *
+ *     *
+* * * * *</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Surya | Java Backend Development • Java Pattern Programs
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">Code copied to clipboard!</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script>
+    const tabs = ["squarehollow", "numbertriangular", "numberincpyramid", "numberincrevpyramid", "numberchangingpyramid", "zeroonetriangle", "palindrometriangular", "rhombus", "diamond", "butterfly", "squarefill", "righthalf", "revrighthalf", "lefthalf", "revlefthalf", "kpattern", "trianglestar", "revnumbertriangle", "mirrorimagetriangle", "hollowtriangle"];
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.program-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetView = document.getElementById(tabId);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      const index = tabs.indexOf(tabId);
+      if (index !== -1 && buttons[index]) {
+        buttons[index].classList.add('active');
+      }
+
+      window.location.hash = tabId;
+    }
+
+    function copyCode(elementId) {
+      const codeElement = document.getElementById(elementId);
+      if (codeElement) {
+        navigator.clipboard.writeText(codeElement.innerText).then(() => {
+          showToast('Code copied to clipboard!');
+        }).catch(() => {
+          showToast('Failed to copy code.');
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    function handleRoute() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const fileParam = urlParams.get('file');
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const target = fileParam ? fileParam.toLowerCase() : hash;
+
+      if (target && tabs.includes(target)) {
+        switchTab(target);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', handleRoute);
+    window.addEventListener('hashchange', handleRoute);
+  </script>
+</body>
+</html>

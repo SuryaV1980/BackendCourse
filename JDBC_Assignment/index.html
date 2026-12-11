@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Java JDBC Assignment (others2) | Surya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+      background: #2563eb;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+    .nav-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+    }
+    .header-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .header-card h1 {
+      font-size: 32px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    .header-card p {
+      color: #94a3b8;
+      font-size: 16px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .tabs-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: white;
+      border-color: #60a5fa;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    }
+    .program-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .program-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .info-card {
+      background: rgba(30, 41, 59, 0.7);
+      border-left: 4px solid #3b82f6;
+      border-radius: 12px;
+      padding: 20px 25px;
+      margin-bottom: 25px;
+    }
+    .info-card h2 {
+      font-size: 20px;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .info-card p {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .info-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tag {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .code-window {
+      background: #1e1e1e;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    .window-header {
+      background: #2d3748;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #475569;
+    }
+    .window-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+    .file-name {
+      font-family: 'Fira Code', monospace;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .window-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .action-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .action-btn:hover {
+      background: #2563eb;
+    }
+    .action-btn.secondary {
+      background: #475569;
+    }
+    .action-btn.secondary:hover {
+      background: #64748b;
+    }
+    pre[class*="language-"] {
+      margin: 0 !important;
+      padding: 20px !important;
+      background: #1e1e1e !important;
+      font-family: 'Fira Code', monospace !important;
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    code[class*="language-"] {
+      font-family: 'Fira Code', monospace !important;
+    }
+    .terminal-window {
+      background: #090d16;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .terminal-header {
+      background: #111827;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-bottom: 1px solid #1f2937;
+    }
+    .terminal-body {
+      padding: 18px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #4ade80;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .terminal-prompt {
+      color: #60a5fa;
+    }
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index/main.html" class="nav-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to All Projects
+      </a>
+      <a href="../index.html" class="nav-btn">
+        <i class="fa-solid fa-house"></i> Portfolio Home
+      </a>
+    </div>
+
+    <div class="header-card">
+      <h1><i class="fa-brands fa-java"></i> Java JDBC Assignments (school_db)</h1>
+      <p>Separated JDBC tasks covering Statement, PreparedStatement, CallableStatement (Stored Procedures), and Transaction Management (Commit, Rollback, Savepoint, Batch).</p>
+    </div>
+
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" onclick="switchTab('statement')">
+        <i class="fa-solid fa-database"></i> A. Statement
+      </button>
+      <button class="tab-btn" onclick="switchTab('preparedstatement')">
+        <i class="fa-solid fa-shield"></i> B. PreparedStatement
+      </button>
+      <button class="tab-btn" onclick="switchTab('callablestatement')">
+        <i class="fa-solid fa-gears"></i> C. CallableStatement
+      </button>
+      <button class="tab-btn" onclick="switchTab('transaction')">
+        <i class="fa-solid fa-code-branch"></i> D. Transactions & Batch
+      </button>
+    </div>
+
+    <div id="statement" class="program-view active">
+      <div class="info-card">
+        <h2>Task A: JDBC Statement Operations (school_db)</h2>
+        <p><strong>Task:</strong> Perform insert, display all, update mark to 95, delete by ID 3, and display students with mark > 80 using <code>Statement</code>.</p>
+        <p><strong>Concept:</strong> <code>con.createStatement()</code> with <code>executeUpdate()</code> and <code>executeQuery()</code>.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> StatementAssignment.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> JDBC Statement</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> CRUD</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> school_db</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> StatementAssignment.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-statement')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="StatementAssignment.java" download="StatementAssignment.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-statement" class="language-java">package others2;
+
+import java.sql.*;
+
+public class StatementAssignment {
+
+    static final String URL = &quot;jdbc:mysql://localhost:3306/school_db&quot;;
+    static final String USER = &quot;root&quot;;
+    static final String PASSWORD = &quot;password&quot;;
+
+    // A. STATEMENT
+
+    static void statementInsert(Connection con) throws SQLException {
+        Statement stmt = con.createStatement();
+        stmt.executeUpdate(&quot;INSERT INTO student VALUES (4, &#x27;Kim Min-jun&#x27;, 91, &#x27;Seoul&#x27;)&quot;);
+        stmt.close();
+    }
+
+    static void statementDisplayAll(Connection con) throws SQLException {
+        Statement stmt = con.createStatement();
+        ResultSet rs = stmt.executeQuery(&quot;SELECT * FROM student&quot;);
+
+        while (rs.next()) {
+            System.out.println(rs.getInt(&quot;id&quot;) + &quot; &quot; +
+                    rs.getString(&quot;name&quot;) + &quot; &quot; +
+                    rs.getInt(&quot;mark&quot;) + &quot; &quot; +
+                    rs.getString(&quot;city&quot;));
+        }
+
+        rs.close();
+        stmt.close();
+    }
+
+    static void statementUpdateMark(Connection con) throws SQLException {
+        Statement stmt = con.createStatement();
+        stmt.executeUpdate(&quot;UPDATE student SET mark = 95 WHERE name = &#x27;Kim Min-jun&#x27;&quot;);
+        stmt.close();
+    }
+
+    static void statementDelete(Connection con) throws SQLException {
+        Statement stmt = con.createStatement();
+        stmt.executeUpdate(&quot;DELETE FROM student WHERE id = 3&quot;);
+        stmt.close();
+    }
+
+    static void statementDisplayAbove80(Connection con) throws SQLException {
+        Statement stmt = con.createStatement();
+        ResultSet rs = stmt.executeQuery(&quot;SELECT * FROM student WHERE mark &gt; 80&quot;);
+
+        while (rs.next()) {
+            System.out.println(rs.getInt(&quot;id&quot;) + &quot; &quot; +
+                    rs.getString(&quot;name&quot;) + &quot; &quot; +
+                    rs.getInt(&quot;mark&quot;));
+        }
+
+        rs.close();
+        stmt.close();
+    }
+
+    public static void main(String[] args) {
+
+        try (Connection con = DriverManager.getConnection(URL, USER, PASSWORD)) {
+
+            statementInsert(con);
+            statementDisplayAll(con);
+            statementUpdateMark(con);
+            statementDelete(con);
+            statementDisplayAbove80(con);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Expected JDBC Execution (requires local MySQL school_db)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . StatementAssignment.java &amp;&amp; java others2.StatementAssignment</span>
+(Requires MySQL running at jdbc:mysql://localhost:3306/school_db)
+4 Kim Min-jun 91 Seoul
+...
+Students with mark &gt; 80 displayed</div>
+      </div>
+    </div>
+
+    <div id="preparedstatement" class="program-view">
+      <div class="info-card">
+        <h2>Task B: JDBC PreparedStatement Operations (school_db)</h2>
+        <p><strong>Task:</strong> Use parameterized SQL placeholders (<code>?</code>) to insert, update mark, query by ID, query by city (Seoul), and delete.</p>
+        <p><strong>Concept:</strong> <code>con.prepareStatement(sql)</code> with <code>setInt()</code> and <code>setString()</code> parameter binding.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> PreparedStatementAssignment.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> PreparedStatement</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Parameterized SQL</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> PreparedStatementAssignment.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-preparedstatement')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="PreparedStatementAssignment.java" download="PreparedStatementAssignment.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-preparedstatement" class="language-java">package others2;
+
+import java.sql.*;
+
+public class PreparedStatementAssignment {
+
+    static final String URL = &quot;jdbc:mysql://localhost:3306/school_db&quot;;
+    static final String USER = &quot;root&quot;;
+    static final String PASSWORD = &quot;password&quot;;
+
+    // B. PREPARED STATEMENT
+
+    static void preparedInsert(Connection con) throws SQLException {
+        String sql = &quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;;
+
+        PreparedStatement ps = con.prepareStatement(sql);
+
+        ps.setInt(1, 17);
+        ps.setString(2, &quot;Park Seo-jun&quot;);
+        ps.setInt(3, 88);
+        ps.setString(4, &quot;Busan&quot;);
+
+        ps.executeUpdate();
+        ps.close();
+    }
+
+    static void preparedUpdate(Connection con) throws SQLException {
+        String sql = &quot;UPDATE student SET mark = ? WHERE id = ?&quot;;
+
+        PreparedStatement ps = con.prepareStatement(sql);
+
+        ps.setInt(1, 92);
+        ps.setInt(2, 2);
+
+        ps.executeUpdate();
+        ps.close();
+    }
+
+    static void preparedDisplayById(Connection con) throws SQLException {
+        String sql = &quot;SELECT * FROM student WHERE id = ?&quot;;
+
+        PreparedStatement ps = con.prepareStatement(sql);
+
+        ps.setInt(1, 1);
+
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            System.out.println(rs.getInt(&quot;id&quot;) + &quot; &quot; +
+                    rs.getString(&quot;name&quot;) + &quot; &quot; +
+                    rs.getInt(&quot;mark&quot;) + &quot; &quot; +
+                    rs.getString(&quot;city&quot;));
+        }
+
+        rs.close();
+        ps.close();
+    }
+
+    static void preparedDisplayByCity(Connection con) throws SQLException {
+        String sql = &quot;SELECT * FROM student WHERE city = ?&quot;;
+
+        PreparedStatement ps = con.prepareStatement(sql);
+
+        ps.setString(1, &quot;Seoul&quot;);
+
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            System.out.println(rs.getInt(&quot;id&quot;) + &quot; &quot; +
+                    rs.getString(&quot;name&quot;) + &quot; &quot; +
+                    rs.getInt(&quot;mark&quot;));
+        }
+
+        rs.close();
+        ps.close();
+    }
+
+    static void preparedDelete(Connection con) throws SQLException {
+        String sql = &quot;DELETE FROM student WHERE id = ?&quot;;
+
+        PreparedStatement ps = con.prepareStatement(sql);
+
+        ps.setInt(1, 17);
+
+        ps.executeUpdate();
+        ps.close();
+    }
+
+    public static void main(String[] args) {
+
+        try (Connection con = DriverManager.getConnection(URL, USER, PASSWORD)) {
+
+            preparedInsert(con);
+            preparedUpdate(con);
+            preparedDisplayById(con);
+            preparedDisplayByCity(con);
+            preparedDelete(con);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Expected JDBC Execution (requires local MySQL school_db)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . PreparedStatementAssignment.java &amp;&amp; java others2.PreparedStatementAssignment</span>
+(Requires MySQL running at jdbc:mysql://localhost:3306/school_db)
+Inserts ID 17 (Park Seo-jun), updates ID 2 mark to 92,
+displays ID 1, displays Seoul students, deletes ID 17.</div>
+      </div>
+    </div>
+
+    <div id="callablestatement" class="program-view">
+      <div class="info-card">
+        <h2>Task C: JDBC CallableStatement (Stored Procedures)</h2>
+        <p><strong>Task:</strong> Invoke stored procedures <code>sp_insert_student</code>, <code>sp_update_mark</code>, <code>sp_delete_student</code>, <code>sp_display_student</code>, and <code>sp_get_student_mark</code>.</p>
+        <p><strong>Concept:</strong> <code>con.prepareCall("{call ...}")</code> including <code>OUT</code> parameter registration via <code>registerOutParameter(2, Types.INTEGER)</code>.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> CallableStatementAssignment.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> CallableStatement</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Stored Procedures</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> OUT Parameter</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> CallableStatementAssignment.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-callablestatement')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="CallableStatementAssignment.java" download="CallableStatementAssignment.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-callablestatement" class="language-java">package others2;
+
+import java.sql.*;
+
+public class CallableStatementAssignment {
+
+    static final String URL = &quot;jdbc:mysql://localhost:3306/school_db&quot;;
+    static final String USER = &quot;root&quot;;
+    static final String PASSWORD = &quot;password&quot;;
+
+    // C. CALLABLE STATEMENT
+
+    static void callableInsert(Connection con) throws SQLException {
+        CallableStatement cs = con.prepareCall(&quot;{call sp_insert_student(?, ?, ?, ?)}&quot;);
+
+        cs.setInt(1, 5);
+        cs.setString(2, &quot;Lee Ji-hoon&quot;);
+        cs.setInt(3, 88);
+        cs.setString(4, &quot;Incheon&quot;);
+
+        cs.execute();
+        cs.close();
+    }
+
+    static void callableUpdate(Connection con) throws SQLException {
+        CallableStatement cs = con.prepareCall(&quot;{call sp_update_mark(?, ?)}&quot;);
+
+        cs.setInt(1, 2);
+        cs.setInt(2, 92);
+
+        cs.executeUpdate();
+        cs.close();
+    }
+
+    static void callableDelete(Connection con) throws SQLException {
+        CallableStatement cs = con.prepareCall(&quot;{call sp_delete_student(?)}&quot;);
+
+        cs.setInt(1, 5);
+
+        cs.executeUpdate();
+        cs.close();
+    }
+
+    static void callableDisplay(Connection con) throws SQLException {
+        CallableStatement cs = con.prepareCall(&quot;{call sp_display_student(?)}&quot;);
+
+        cs.setInt(1, 1);
+
+        ResultSet rs = cs.executeQuery();
+
+        while (rs.next()) {
+            System.out.println(rs.getInt(&quot;id&quot;) + &quot; &quot; +
+                    rs.getString(&quot;name&quot;) + &quot; &quot; +
+                    rs.getInt(&quot;mark&quot;) + &quot; &quot; +
+                    rs.getString(&quot;city&quot;));
+        }
+
+        rs.close();
+        cs.close();
+    }
+
+    static void callableGetMark(Connection con) throws SQLException {
+        CallableStatement cs = con.prepareCall(&quot;{call sp_get_student_mark(?, ?)}&quot;);
+
+        cs.setInt(1, 1);
+        cs.registerOutParameter(2, Types.INTEGER);
+
+        cs.execute();
+
+        System.out.println(&quot;Student Mark: &quot; + cs.getInt(2));
+
+        cs.close();
+    }
+
+    public static void main(String[] args) {
+
+        try (Connection con = DriverManager.getConnection(URL, USER, PASSWORD)) {
+
+            callableInsert(con);
+            callableUpdate(con);
+            callableDelete(con);
+            callableDisplay(con);
+            callableGetMark(con);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Expected JDBC Execution (requires local MySQL school_db)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . CallableStatementAssignment.java &amp;&amp; java others2.CallableStatementAssignment</span>
+(Requires MySQL stored procedures in school_db)
+Displays student ID 1 details
+Student Mark: &lt;mark for ID 1&gt;</div>
+      </div>
+    </div>
+
+    <div id="transaction" class="program-view">
+      <div class="info-card">
+        <h2>Task D: JDBC Transactions, Savepoints & Batch Execution</h2>
+        <p><strong>Task:</strong> Demonstrate explicit <code>commit()</code>, <code>rollback()</code>, partial <code>Savepoint</code> rollback, <code>addBatch()</code>/<code>executeBatch()</code>, and total student count.</p>
+        <p><strong>Concept:</strong> Managing <code>con.setAutoCommit(false)</code>, <code>Savepoint</code>, <code>con.rollback(sp)</code>, and batch updates.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> TransactionAssignment.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package others2</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Transactions</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Savepoint</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Batch Insert</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> TransactionAssignment.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-transaction')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="TransactionAssignment.java" download="TransactionAssignment.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-transaction" class="language-java">package others2;
+
+import java.sql.*;
+
+public class TransactionAssignment {
+
+    static final String URL = &quot;jdbc:mysql://localhost:3306/school_db&quot;;
+    static final String USER = &quot;root&quot;;
+    static final String PASSWORD = &quot;password&quot;;
+
+    // D. TRANSACTIONS
+
+    static void transactionCommit(Connection con) throws SQLException {
+        con.setAutoCommit(false);
+
+        try {
+            String sql = &quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;;
+            PreparedStatement ps = con.prepareStatement(sql);
+
+            ps.setInt(1, 6);
+            ps.setString(2, &quot;Choi Min-ho&quot;);
+            ps.setInt(3, 86);
+            ps.setString(4, &quot;Seoul&quot;);
+            ps.executeUpdate();
+
+            ps.setInt(1, 7);
+            ps.setString(2, &quot;Jung Soo-bin&quot;);
+            ps.setInt(3, 79);
+            ps.setString(4, &quot;Busan&quot;);
+            ps.executeUpdate();
+
+            con.commit();
+            ps.close();
+
+        } catch (SQLException e) {
+            con.rollback();
+            throw e;
+
+        } finally {
+            con.setAutoCommit(true);
+        }
+    }
+
+    static void transactionRollback(Connection con) throws SQLException {
+        con.setAutoCommit(false);
+
+        try {
+            String sql = &quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;;
+            PreparedStatement ps = con.prepareStatement(sql);
+
+            ps.setInt(1, 8);
+            ps.setString(2, &quot;Yoon Ha-eun&quot;);
+            ps.setInt(3, 50);
+            ps.setString(4, &quot;Daegu&quot;);
+
+            ps.executeUpdate();
+
+            con.rollback();
+            ps.close();
+
+        } finally {
+            con.setAutoCommit(true);
+        }
+    }
+
+    static void transactionSavepoint(Connection con) throws SQLException {
+        con.setAutoCommit(false);
+
+        try {
+            String sql = &quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;;
+            PreparedStatement ps = con.prepareStatement(sql);
+
+            ps.setInt(1, 9);
+            ps.setString(2, &quot;Han Ji-min&quot;);
+            ps.setInt(3, 93);
+            ps.setString(4, &quot;Seoul&quot;);
+            ps.executeUpdate();
+
+            Savepoint sp = con.setSavepoint();
+
+            ps.setInt(1, 10);
+            ps.setString(2, &quot;Kang Tae-hyun&quot;);
+            ps.setInt(3, 68);
+            ps.setString(4, &quot;Busan&quot;);
+            ps.executeUpdate();
+
+            ps.setInt(1, 11);
+            ps.setString(2, &quot;Shin Ye-eun&quot;);
+            ps.setInt(3, 74);
+            ps.setString(4, &quot;Incheon&quot;);
+            ps.executeUpdate();
+
+            con.rollback(sp);
+            con.commit();
+
+            ps.close();
+
+        } catch (SQLException e) {
+            con.rollback();
+            throw e;
+
+        } finally {
+            con.setAutoCommit(true);
+        }
+    }
+
+    static void transactionBatch(Connection con) throws SQLException {
+        con.setAutoCommit(false);
+
+        try {
+            String sql = &quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;;
+            PreparedStatement ps = con.prepareStatement(sql);
+
+            ps.setInt(1, 12);
+            ps.setString(2, &quot;Kim Soo-hyun&quot;);
+            ps.setInt(3, 82);
+            ps.setString(4, &quot;Seoul&quot;);
+            ps.addBatch();
+
+            ps.setInt(1, 13);
+            ps.setString(2, &quot;Park Eun-bin&quot;);
+            ps.setInt(3, 90);
+            ps.setString(4, &quot;Busan&quot;);
+            ps.addBatch();
+
+            ps.setInt(1, 14);
+            ps.setString(2, &quot;Lee Do-hyun&quot;);
+            ps.setInt(3, 96);
+            ps.setString(4, &quot;Incheon&quot;);
+            ps.addBatch();
+
+            ps.setInt(1, 15);
+            ps.setString(2, &quot;Bae Suzy&quot;);
+            ps.setInt(3, 77);
+            ps.setString(4, &quot;Daegu&quot;);
+            ps.addBatch();
+
+            ps.setInt(1, 16);
+            ps.setString(2, &quot;Song Kang&quot;);
+            ps.setInt(3, 85);
+            ps.setString(4, &quot;Seoul&quot;);
+            ps.addBatch();
+
+            ps.executeBatch();
+            con.commit();
+
+            ps.close();
+
+        } catch (SQLException e) {
+            con.rollback();
+            throw e;
+
+        } finally {
+            con.setAutoCommit(true);
+        }
+    }
+
+    static void transactionCount(Connection con) throws SQLException {
+        Statement stmt = con.createStatement();
+
+        ResultSet rs = stmt.executeQuery(&quot;SELECT COUNT(*) AS total FROM student&quot;);
+
+        if (rs.next()) {
+            System.out.println(&quot;Total Students: &quot; + rs.getInt(&quot;total&quot;));
+        }
+
+        rs.close();
+        stmt.close();
+    }
+
+    public static void main(String[] args) {
+
+        try (Connection con = DriverManager.getConnection(URL, USER, PASSWORD)) {
+
+            transactionCommit(con);
+            transactionRollback(con);
+            transactionSavepoint(con);
+            transactionBatch(con);
+            transactionCount(con);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Expected JDBC Execution (requires local MySQL school_db)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . TransactionAssignment.java &amp;&amp; java others2.TransactionAssignment</span>
+(Requires MySQL running at jdbc:mysql://localhost:3306/school_db)
+Commits IDs 6-7, rolls back ID 8, keeps ID 9 (rolls back 10-11 to Savepoint),
+batch-inserts IDs 12-16, and prints: Total Students: &lt;count&gt;</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Surya | Java Backend Development • Java JDBC Assignment (others2)
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">Code copied to clipboard!</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script>
+    const tabs = ["statement", "preparedstatement", "callablestatement", "transaction"];
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.program-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetView = document.getElementById(tabId);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      const index = tabs.indexOf(tabId);
+      if (index !== -1 && buttons[index]) {
+        buttons[index].classList.add('active');
+      }
+
+      window.location.hash = tabId;
+    }
+
+    function copyCode(elementId) {
+      const codeElement = document.getElementById(elementId);
+      if (codeElement) {
+        navigator.clipboard.writeText(codeElement.innerText).then(() => {
+          showToast('Code copied to clipboard!');
+        }).catch(() => {
+          showToast('Failed to copy code.');
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    function handleRoute() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const fileParam = urlParams.get('file');
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const target = fileParam ? fileParam.toLowerCase() : hash;
+
+      if (target && tabs.includes(target)) {
+        switchTab(target);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', handleRoute);
+    window.addEventListener('hashchange', handleRoute);
+  </script>
+</body>
+</html>

@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java OOPs Assignments | Surya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+      background: #2563eb;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+    .nav-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+    }
+    .header-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .header-card h1 {
+      font-size: 32px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    .header-card p {
+      color: #94a3b8;
+      font-size: 16px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .summary-card {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .summary-card:hover {
+      border-color: #60a5fa;
+      transform: translateY(-3px);
+      background: rgba(37, 99, 235, 0.15);
+    }
+    .summary-card .q-num {
+      font-size: 12px;
+      color: #93c5fd;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .summary-card .q-ans {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 4px 0;
+    }
+    .summary-card .q-desc {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .tabs-wrapper {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: white;
+      border-color: #60a5fa;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    }
+    .program-view {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .program-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .info-card {
+      background: rgba(30, 41, 59, 0.7);
+      border-left: 4px solid #3b82f6;
+      border-radius: 12px;
+      padding: 22px 25px;
+      margin-bottom: 25px;
+    }
+    .info-card h2 {
+      font-size: 20px;
+      color: #93c5fd;
+      margin-bottom: 10px;
+    }
+    .info-card p {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .info-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tag {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .code-window {
+      background: #1e1e1e;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    .window-header {
+      background: #2d3748;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #475569;
+    }
+    .window-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+    .file-name {
+      font-family: 'Fira Code', monospace;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .window-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .action-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .action-btn:hover {
+      background: #2563eb;
+    }
+    .action-btn.secondary {
+      background: #475569;
+    }
+    .action-btn.secondary:hover {
+      background: #64748b;
+    }
+    pre[class*="language-"] {
+      margin: 0 !important;
+      padding: 20px !important;
+      background: #1e1e1e !important;
+      font-family: 'Fira Code', monospace !important;
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    code[class*="language-"] {
+      font-family: 'Fira Code', monospace !important;
+    }
+    .terminal-window {
+      background: #090d16;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .terminal-header {
+      background: #111827;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-bottom: 1px solid #1f2937;
+    }
+    .terminal-body {
+      padding: 18px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #4ade80;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .terminal-prompt {
+      color: #60a5fa;
+    }
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index/main.html" class="nav-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to All Projects
+      </a>
+      <a href="../index.html" class="nav-btn">
+        <i class="fa-solid fa-house"></i> Portfolio Home
+      </a>
+    </div>
+
+    <div class="header-card">
+      <h1><i class="fa-brands fa-java"></i> Java OOPs Concepts Assignments</h1>
+      <p>Object-Oriented Programming implementations by Surya covering Constructor Overloading, Method Overloading &amp; Overriding, Encapsulation, Inheritance, Abstraction, and Runtime Polymorphism.</p>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card" onclick="switchTab('studentoverloading')">
+        <div class="q-num">Program 1</div>
+        <div class="q-ans">Constructor Overloading</div>
+        <div class="q-desc">Student objects with name or name &amp; age</div>
+      </div>
+      <div class="summary-card" onclick="switchTab('polymorphismdemo')">
+        <div class="q-num">Program 2</div>
+        <div class="q-ans">Overloading &amp; Overriding</div>
+        <div class="q-desc">Calculator addition &amp; staff bonus rules</div>
+      </div>
+      <div class="summary-card" onclick="switchTab('bankaccountencapsulation')">
+        <div class="q-num">Program 3</div>
+        <div class="q-ans">Encapsulation</div>
+        <div class="q-desc">Private balance, getters/setters &amp; withdraw</div>
+      </div>
+      <div class="summary-card" onclick="switchTab('employeeresponsibility')">
+        <div class="q-num">Program 4</div>
+        <div class="q-ans">Inheritance &amp; Overriding</div>
+        <div class="q-desc">Developer &amp; Manager responsibilities</div>
+      </div>
+      <div class="summary-card" onclick="switchTab('paymentpolymorphism')">
+        <div class="q-num">Program 5</div>
+        <div class="q-ans">Abstract &amp; Polymorphism</div>
+        <div class="q-desc">UPIPayment &amp; CreditCardPayment</div>
+      </div>
+    </div>
+
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" onclick="switchTab('studentoverloading')">
+        <i class="fa-solid fa-user-graduate"></i> 1. Constructor Overloading
+      </button>
+      <button class="tab-btn" onclick="switchTab('polymorphismdemo')">
+        <i class="fa-solid fa-calculator"></i> 2. Overloading &amp; Overriding
+      </button>
+      <button class="tab-btn" onclick="switchTab('bankaccountencapsulation')">
+        <i class="fa-solid fa-vault"></i> 3. Bank Encapsulation
+      </button>
+      <button class="tab-btn" onclick="switchTab('employeeresponsibility')">
+        <i class="fa-solid fa-sitemap"></i> 4. Inheritance &amp; Responsibility
+      </button>
+      <button class="tab-btn" onclick="switchTab('paymentpolymorphism')">
+        <i class="fa-solid fa-credit-card"></i> 5. Abstract Payment
+      </button>
+    </div>
+
+    <!-- 1. CONSTRUCTOR OVERLOADING -->
+    <div id="studentoverloading" class="program-view active">
+      <div class="info-card">
+        <h2>Program 1: Student Management — Constructor Overloading</h2>
+        <p><strong>Scenario:</strong> A student management system needs to create student objects with different details. Some students have only a name, while others have a name and age.</p>
+        <p><strong>OOPs Concept:</strong> <code>StudentProfile</code> defines two overloaded constructors — <code>StudentProfile(String name)</code> and <code>StudentProfile(String name, int age)</code> — so objects can be instantiated with different sets of information.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> StudentOverloading.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.Assignment3</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Constructor Overloading</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> StudentOverloading.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-studentoverloading')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="StudentOverloading.java" download="StudentOverloading.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-studentoverloading" class="language-java">package com.java.Assignment3;
+
+class StudentProfile {
+    String name;
+    int age;
+
+    // Constructor 1: Only name provided
+    StudentProfile(String name) {
+        this.name = name;
+        this.age = 0;
+    }
+
+    // Constructor 2: Both name and age provided
+    StudentProfile(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    void display() {
+        if (age &gt; 0) {
+            System.out.println("Student Name: " + name + ", Age: " + age);
+        } else {
+            System.out.println("Student Name: " + name + ", Age: Not Provided");
+        }
+    }
+}
+
+public class StudentOverloading {
+
+    public static void main(String[] args) {
+        StudentProfile s1 = new StudentProfile("Kim Min-jun");
+        StudentProfile s2 = new StudentProfile("Park Seo-yeon", 21);
+
+        s1.display();
+        s2.display();
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (Verified Execution)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . StudentOverloading.java && java com.java.Assignment3.StudentOverloading</span>
+Student Name: Kim Min-jun, Age: Not Provided
+Student Name: Park Seo-yeon, Age: 21</div>
+      </div>
+    </div>
+
+    <!-- 2. METHOD OVERLOADING & OVERRIDING -->
+    <div id="polymorphismdemo" class="program-view">
+      <div class="info-card">
+        <h2>Program 2: Method Overloading &amp; Method Overriding</h2>
+        <p><strong>Scenario:</strong> A calculator application performs addition for two integers and two decimal numbers. Another application requires different employee types to calculate bonuses differently.</p>
+        <p><strong>OOPs Concept:</strong> Compile-time polymorphism via overloaded <code>add(int, int)</code> and <code>add(double, double)</code> methods in <code>Calculator</code>, and runtime polymorphism via overridden <code>calculateBonus()</code> methods in <code>SeniorDeveloper</code> and <code>TeamLead</code>.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> PolymorphismDemo.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.Assignment3</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Overloading &amp; Overriding</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> PolymorphismDemo.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-polymorphismdemo')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="PolymorphismDemo.java" download="PolymorphismDemo.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-polymorphismdemo" class="language-java">package com.java.Assignment3;
+
+class Calculator {
+    // Method Overloading: same method name 'add', different parameter types
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    double add(double a, double b) {
+        return a + b;
+    }
+}
+
+class StaffMember {
+    String name;
+    double salary;
+
+    StaffMember(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    double calculateBonus() {
+        return salary * 0.05;
+    }
+}
+
+class SeniorDeveloper extends StaffMember {
+    SeniorDeveloper(String name, double salary) {
+        super(name, salary);
+    }
+
+    // Method Overriding: specialized bonus calculation
+    @Override
+    double calculateBonus() {
+        return salary * 0.15;
+    }
+}
+
+class TeamLead extends StaffMember {
+    TeamLead(String name, double salary) {
+        super(name, salary);
+    }
+
+    // Method Overriding: specialized bonus calculation
+    @Override
+    double calculateBonus() {
+        return salary * 0.20;
+    }
+}
+
+public class PolymorphismDemo {
+
+    public static void main(String[] args) {
+        // Method Overloading demonstration
+        Calculator calc = new Calculator();
+        System.out.println("Integer Addition (10 + 25): " + calc.add(10, 25));
+        System.out.println("Decimal Addition (12.5 + 7.75): " + calc.add(12.5, 7.75));
+
+        // Method Overriding demonstration
+        StaffMember dev = new SeniorDeveloper("Lee Ji-hoon", 80000);
+        StaffMember lead = new TeamLead("Choi Yoo-na", 100000);
+
+        System.out.println(dev.name + " Bonus: " + dev.calculateBonus());
+        System.out.println(lead.name + " Bonus: " + lead.calculateBonus());
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (Verified Execution)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . PolymorphismDemo.java && java com.java.Assignment3.PolymorphismDemo</span>
+Integer Addition (10 + 25): 35
+Decimal Addition (12.5 + 7.75): 20.25
+Lee Ji-hoon Bonus: 12000.0
+Choi Yoo-na Bonus: 20000.0</div>
+      </div>
+    </div>
+
+    <!-- 3. ENCAPSULATION -->
+    <div id="bankaccountencapsulation" class="program-view">
+      <div class="info-card">
+        <h2>Program 3: Banking Application — Encapsulation</h2>
+        <p><strong>Scenario:</strong> A banking application stores an account holder's name and balance. The balance should not be modified directly from outside the class, and withdrawals must not exceed the available balance.</p>
+        <p><strong>OOPs Concept:</strong> Data hiding using <code>private</code> fields (<code>accountHolderName</code>, <code>balance</code>), controlled access via getters/setters (<code>getBalance()</code> without a public <code>setBalance()</code>), and business-rule validation inside <code>withdraw()</code>.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> BankAccountEncapsulation.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.Assignment3</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Encapsulation</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> BankAccountEncapsulation.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-bankaccountencapsulation')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="BankAccountEncapsulation.java" download="BankAccountEncapsulation.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-bankaccountencapsulation" class="language-java">package com.java.Assignment3;
+
+class SecureBankAccount {
+    private String accountHolderName;
+    private double balance;
+
+    SecureBankAccount(String accountHolderName, double initialBalance) {
+        this.accountHolderName = accountHolderName;
+        if (initialBalance &gt;= 0) {
+            this.balance = initialBalance;
+        }
+    }
+
+    public String getAccountHolderName() {
+        return accountHolderName;
+    }
+
+    public void setAccountHolderName(String accountHolderName) {
+        if (accountHolderName != null &amp;&amp; !accountHolderName.trim().isEmpty()) {
+            this.accountHolderName = accountHolderName;
+        }
+    }
+
+    // Only getter for balance so it cannot be modified directly from outside
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount &gt; 0) {
+            balance += amount;
+            System.out.println("Deposited: " + amount + " | New Balance: " + balance);
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount &lt;= 0) {
+            System.out.println("Invalid withdrawal amount.");
+        } else if (amount &gt; balance) {
+            System.out.println("Withdrawal failed for " + amount + ": Insufficient balance (" + balance + ")");
+        } else {
+            balance -= amount;
+            System.out.println("Withdrawn: " + amount + " | Remaining Balance: " + balance);
+        }
+    }
+}
+
+public class BankAccountEncapsulation {
+
+    public static void main(String[] args) {
+        SecureBankAccount account = new SecureBankAccount("Kim Chaeyoung", 5000.0);
+
+        System.out.println("Account Holder: " + account.getAccountHolderName());
+        System.out.println("Initial Balance: " + account.getBalance());
+
+        account.withdraw(2000.0);
+        account.withdraw(4000.0); // Exceeds available balance
+        account.deposit(1500.0);
+
+        account.setAccountHolderName("Kim Chaeyoung-Lee");
+        System.out.println("Updated Holder: " + account.getAccountHolderName());
+        System.out.println("Final Balance: " + account.getBalance());
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (Verified Execution)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . BankAccountEncapsulation.java && java com.java.Assignment3.BankAccountEncapsulation</span>
+Account Holder: Kim Chaeyoung
+Initial Balance: 5000.0
+Withdrawn: 2000.0 | Remaining Balance: 3000.0
+Withdrawal failed for 4000.0: Insufficient balance (3000.0)
+Deposited: 1500.0 | New Balance: 4500.0
+Updated Holder: Kim Chaeyoung-Lee
+Final Balance: 4500.0</div>
+      </div>
+    </div>
+
+    <!-- 4. INHERITANCE & METHOD OVERRIDING -->
+    <div id="employeeresponsibility" class="program-view">
+      <div class="info-card">
+        <h2>Program 4: Employee Responsibilities — Inheritance &amp; Overriding</h2>
+        <p><strong>Scenario:</strong> A company has different employee types: Developer and Manager. Both share common employee details, but each has a different responsibility description.</p>
+        <p><strong>OOPs Concept:</strong> Hierarchical inheritance where <code>Developer</code> and <code>Manager</code> extend <code>CompanyEmployee</code> (reusing <code>empId</code>, <code>name</code>, and <code>displayDetails()</code>) and override <code>displayResponsibility()</code>.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> EmployeeResponsibility.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.Assignment3</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Inheritance &amp; Overriding</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> EmployeeResponsibility.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-employeeresponsibility')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="EmployeeResponsibility.java" download="EmployeeResponsibility.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-employeeresponsibility" class="language-java">package com.java.Assignment3;
+
+class CompanyEmployee {
+    int empId;
+    String name;
+
+    CompanyEmployee(int empId, String name) {
+        this.empId = empId;
+        this.name = name;
+    }
+
+    void displayDetails() {
+        System.out.println("ID: " + empId + " | Name: " + name);
+    }
+
+    void displayResponsibility() {
+        System.out.println("Responsibility: General company duties.");
+    }
+}
+
+class Developer extends CompanyEmployee {
+    String primaryLanguage;
+
+    Developer(int empId, String name, String primaryLanguage) {
+        super(empId, name);
+        this.primaryLanguage = primaryLanguage;
+    }
+
+    @Override
+    void displayResponsibility() {
+        displayDetails();
+        System.out.println("Role: Developer (" + primaryLanguage + ")");
+        System.out.println("Responsibility: Designs, writes, tests, and maintains application code.");
+    }
+}
+
+class Manager extends CompanyEmployee {
+    int teamSize;
+
+    Manager(int empId, String name, int teamSize) {
+        super(empId, name);
+        this.teamSize = teamSize;
+    }
+
+    @Override
+    void displayResponsibility() {
+        displayDetails();
+        System.out.println("Role: Manager (Team Size: " + teamSize + ")");
+        System.out.println("Responsibility: Plans project deliverables, mentors engineers, and coordinates releases.");
+    }
+}
+
+public class EmployeeResponsibility {
+
+    public static void main(String[] args) {
+        CompanyEmployee dev = new Developer(201, "Kang Tae-oh", "Java");
+        CompanyEmployee mgr = new Manager(202, "Park Min-young", 8);
+
+        dev.displayResponsibility();
+        System.out.println();
+        mgr.displayResponsibility();
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (Verified Execution)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . EmployeeResponsibility.java && java com.java.Assignment3.EmployeeResponsibility</span>
+ID: 201 | Name: Kang Tae-oh
+Role: Developer (Java)
+Responsibility: Designs, writes, tests, and maintains application code.
+
+ID: 202 | Name: Park Min-young
+Role: Manager (Team Size: 8)
+Responsibility: Plans project deliverables, mentors engineers, and coordinates releases.</div>
+      </div>
+    </div>
+
+    <!-- 5. ABSTRACT CLASS & RUNTIME POLYMORPHISM -->
+    <div id="paymentpolymorphism" class="program-view">
+      <div class="info-card">
+        <h2>Program 5: Online Payment — Abstraction &amp; Runtime Polymorphism</h2>
+        <p><strong>Scenario:</strong> An online payment application supports UPI and credit card payments. Both payment methods must implement a common payment operation, but their processing logic differs.</p>
+        <p><strong>OOPs Concept:</strong> Abstract class <code>Payment</code> declares <code>abstract void processPayment()</code>. Subclasses <code>UPIPayment</code> and <code>CreditCardPayment</code> provide distinct implementations invoked dynamically via <code>Payment</code> references.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-file-code"></i> PaymentPolymorphism.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.java.Assignment3</span>
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Abstraction &amp; Runtime Polymorphism</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> PaymentPolymorphism.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-paymentpolymorphism')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="PaymentPolymorphism.java" download="PaymentPolymorphism.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-paymentpolymorphism" class="language-java">package com.java.Assignment3;
+
+abstract class Payment {
+    double amount;
+
+    Payment(double amount) {
+        this.amount = amount;
+    }
+
+    abstract void processPayment();
+}
+
+class UPIPayment extends Payment {
+    String upiId;
+
+    UPIPayment(double amount, String upiId) {
+        super(amount);
+        this.upiId = upiId;
+    }
+
+    @Override
+    void processPayment() {
+        System.out.println("Processing UPI payment of " + amount + " via UPI ID: " + upiId);
+        System.out.println("UPI payment verified and completed successfully.");
+    }
+}
+
+class CreditCardPayment extends Payment {
+    String maskedCardNumber;
+
+    CreditCardPayment(double amount, String maskedCardNumber) {
+        super(amount);
+        this.maskedCardNumber = maskedCardNumber;
+    }
+
+    @Override
+    void processPayment() {
+        System.out.println("Processing Credit Card payment of " + amount + " using Card: " + maskedCardNumber);
+        System.out.println("Card OTP &amp; gateway authorization completed successfully.");
+    }
+}
+
+public class PaymentPolymorphism {
+
+    public static void main(String[] args) {
+        // Runtime polymorphism using abstract Payment reference
+        Payment payment1 = new UPIPayment(1500.0, "minjun@okbank");
+        Payment payment2 = new CreditCardPayment(3200.0, "XXXX-XXXX-XXXX-4821");
+
+        payment1.processPayment();
+        System.out.println();
+        payment2.processPayment();
+    }
+}</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-terminal"></i> Console Output (Verified Execution)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">$ javac -d . PaymentPolymorphism.java && java com.java.Assignment3.PaymentPolymorphism</span>
+Processing UPI payment of 1500.0 via UPI ID: minjun@okbank
+UPI payment verified and completed successfully.
+
+Processing Credit Card payment of 3200.0 using Card: XXXX-XXXX-XXXX-4821
+Card OTP & gateway authorization completed successfully.</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Surya | Java Backend Development • Java OOPs Assignment
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">Code copied to clipboard!</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.program-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetView = document.getElementById(tabId);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      const tabs = ['studentoverloading', 'polymorphismdemo', 'bankaccountencapsulation', 'employeeresponsibility', 'paymentpolymorphism'];
+      const index = tabs.indexOf(tabId);
+      if (index !== -1 && buttons[index]) {
+        buttons[index].classList.add('active');
+      }
+
+      window.location.hash = tabId;
+    }
+
+    function copyCode(elementId) {
+      const codeElement = document.getElementById(elementId);
+      if (codeElement) {
+        navigator.clipboard.writeText(codeElement.innerText).then(() => {
+          showToast('Code copied to clipboard!');
+        }).catch(err => {
+          showToast('Failed to copy code.');
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    function handleRoute() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const fileParam = urlParams.get('file');
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const target = fileParam ? fileParam.toLowerCase() : hash;
+
+      const validTabs = ['studentoverloading', 'polymorphismdemo', 'bankaccountencapsulation', 'employeeresponsibility', 'paymentpolymorphism'];
+      if (target && validTabs.includes(target)) {
+        switchTab(target);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', handleRoute);
+    window.addEventListener('hashchange', handleRoute);
+  </script>
+</body>
+</html>
