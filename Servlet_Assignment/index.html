@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Java Servlet Assignments (Tomcat 11) | Surya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+      background: #2563eb;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+    .nav-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+    }
+    .header-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .header-card h1 {
+      font-size: 32px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    .header-card p {
+      color: #94a3b8;
+      font-size: 16px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .tabs-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: white;
+      border-color: #60a5fa;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    }
+    .program-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .program-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .info-card {
+      background: rgba(30, 41, 59, 0.7);
+      border-left: 4px solid #3b82f6;
+      border-radius: 12px;
+      padding: 20px 25px;
+      margin-bottom: 25px;
+    }
+    .info-card h2 {
+      font-size: 20px;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .info-card p {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .info-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tag {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .code-window {
+      background: #1e1e1e;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    .window-header {
+      background: #2d3748;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #475569;
+    }
+    .window-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+    .file-name {
+      font-family: 'Fira Code', monospace;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .window-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .action-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .action-btn:hover {
+      background: #2563eb;
+    }
+    .action-btn.secondary {
+      background: #475569;
+    }
+    .action-btn.secondary:hover {
+      background: #64748b;
+    }
+    pre[class*="language-"] {
+      margin: 0 !important;
+      padding: 20px !important;
+      background: #1e1e1e !important;
+      font-family: 'Fira Code', monospace !important;
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    code[class*="language-"] {
+      font-family: 'Fira Code', monospace !important;
+    }
+    .terminal-window {
+      background: #090d16;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .terminal-header {
+      background: #111827;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-bottom: 1px solid #1f2937;
+    }
+    .terminal-body {
+      padding: 18px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #4ade80;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .terminal-prompt {
+      color: #60a5fa;
+    }
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index/main.html" class="nav-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to All Projects
+      </a>
+      <a href="../index.html" class="nav-btn">
+        <i class="fa-solid fa-house"></i> Portfolio Home
+      </a>
+    </div>
+
+    <div class="header-card">
+      <h1><i class="fa-solid fa-server"></i> Java Servlet Assignments (Apache Tomcat 11)</h1>
+      <p>Jakarta Servlet web applications demonstrating HTML form handling, <code>doPost()</code> / <code>doGet()</code> lifecycle, <code>@WebServlet</code> URL mapping, <code>web.xml</code> welcome-file configuration, and <code>sendRedirect()</code>.</p>
+    </div>
+
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" onclick="switchTab('register')">
+        <i class="fa-solid fa-user-plus"></i> 1. InstitutionStudentRegister
+      </button>
+      <button class="tab-btn" onclick="switchTab('login')">
+        <i class="fa-solid fa-right-to-bracket"></i> 2. InstitutionStudentLogin
+      </button>
+    </div>
+
+    <!-- Project 1: InstitutionStudentRegister -->
+    <div id="register" class="program-view active">
+      <div class="info-card">
+        <h2>Project 1: InstitutionStudentRegister</h2>
+        <p><strong>Task:</strong> Capture student registration details (Name, Email, Phone Number, Course) from an HTML form and render a confirmation summary using a Jakarta Servlet.</p>
+        <p><strong>Concept:</strong> HTML <code>POST</code> form submitting to <code>@WebServlet("/Registration")</code> and reading inputs via <code>request.getParameter(...)</code>.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-code"></i> index.html</span>
+          <span class="tag"><i class="fa-solid fa-file-code"></i> Registration.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.Institution</span>
+          <span class="tag"><i class="fa-solid fa-server"></i> Apache Tomcat 11 / Jakarta EE</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-html5" style="color: #f97316;"></i> src/main/webapp/index.html</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-reg-html')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="InstitutionStudentRegister/index.html" download="index.html" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .html</a>
+          </div>
+        </div>
+        <pre><code id="code-reg-html" class="language-markup">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Student Registration&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h2&gt;Student Registration Form&lt;/h2&gt;
+
+    &lt;form action=&quot;Registration&quot; method=&quot;post&quot;&gt;
+
+        Student Name:
+        &lt;input type=&quot;text&quot; name=&quot;studentName&quot; required&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        Email:
+        &lt;input type=&quot;email&quot; name=&quot;email&quot; required&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        Phone Number:
+        &lt;input type=&quot;tel&quot; name=&quot;phone&quot; required&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        Course:
+        &lt;select name=&quot;course&quot; required&gt;
+            &lt;option value=&quot;&quot;&gt;Select Course&lt;/option&gt;
+            &lt;option value=&quot;Java&quot;&gt;Java Full Stack&lt;/option&gt;
+            &lt;option value=&quot;Python&quot;&gt;Python&lt;/option&gt;
+            &lt;option value=&quot;Testing&quot;&gt;Software Testing&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+
+    &lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> src/main/java/com/Institution/Registration.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-reg-java')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="InstitutionStudentRegister/Registration.java" download="Registration.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-reg-java" class="language-java">package com.Institution;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+/**
+ * Servlet implementation class Registration
+ */
+@WebServlet(&quot;/Registration&quot;)
+public class Registration extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    public Registration() {
+        super();
+    }
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.getWriter().append(&quot;Served at: &quot;).append(request.getContextPath());
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        // Step 1: Retrieve form values
+        String studentName = request.getParameter(&quot;studentName&quot;);
+        String email = request.getParameter(&quot;email&quot;);
+        String phone = request.getParameter(&quot;phone&quot;);
+        String course = request.getParameter(&quot;course&quot;);
+
+        // Step 2: Set response content type
+        response.setContentType(&quot;text/html&quot;);
+
+        // Step 3: Get PrintWriter object
+        PrintWriter out = response.getWriter();
+
+        // Step 4: Display student details
+        out.println(&quot;&lt;html&gt;&quot;);
+        out.println(&quot;&lt;body&gt;&quot;);
+        out.println(&quot;&lt;h2&gt;Registration Successful!&lt;/h2&gt;&quot;);
+        out.println(&quot;&lt;h3&gt;Student Details&lt;/h3&gt;&quot;);
+        out.println(&quot;&lt;p&gt;Name: &quot; + studentName + &quot;&lt;/p&gt;&quot;);
+        out.println(&quot;&lt;p&gt;Email: &quot; + email + &quot;&lt;/p&gt;&quot;);
+        out.println(&quot;&lt;p&gt;Phone: &quot; + phone + &quot;&lt;/p&gt;&quot;);
+        out.println(&quot;&lt;p&gt;Course: &quot; + course + &quot;&lt;/p&gt;&quot;);
+        out.println(&quot;&lt;/body&gt;&quot;);
+        out.println(&quot;&lt;/html&gt;&quot;);
+	}
+
+}</code></pre>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-solid fa-gear" style="color: #38bdf8;"></i> src/main/webapp/WEB-INF/web.xml</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-reg-xml')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="InstitutionStudentRegister/web.xml" download="web.xml" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .xml</a>
+          </div>
+        </div>
+        <pre><code id="code-reg-xml" class="language-markup">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;web-app xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns=&quot;https://jakarta.ee/xml/ns/jakartaee&quot; xsi:schemaLocation=&quot;https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd&quot; id=&quot;WebApp_ID&quot; version=&quot;5.0&quot;&gt;
+  &lt;display-name&gt;InstitutionStudentRegister&lt;/display-name&gt;
+  &lt;welcome-file-list&gt;
+    &lt;welcome-file&gt;index.html&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;index.jsp&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;index.htm&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;index.xhtml&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;default.html&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;default.jsp&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;default.htm&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;default.xhtml&lt;/welcome-file&gt;
+  &lt;/welcome-file-list&gt;
+&lt;/web-app&gt;</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-globe"></i> Expected Browser Flow (Apache Tomcat 11.0.29)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">GET http://localhost:8080/InstitutionStudentRegister/</span>
+→ Serves index.html (Student Registration Form)
+
+<span class="terminal-prompt">POST http://localhost:8080/InstitutionStudentRegister/Registration</span>
+→ Registration.doPost() renders:
+Registration Successful!
+Student Details
+Name: Surya
+Email: surya@example.com
+Phone: 9876543210
+Course: Java</div>
+      </div>
+    </div>
+
+    <!-- Project 2: InstitutionStudentLogin -->
+    <div id="login" class="program-view">
+      <div class="info-card">
+        <h2>Project 2: InstitutionStudentLogin</h2>
+        <p><strong>Task:</strong> Validate student login credentials in <code>LoginServlet</code> and redirect authenticated users to <code>WelcomeServlet</code>, or show a retry link back to <code>Login.html</code>.</p>
+        <p><strong>Concept:</strong> Welcome-file mapping in <code>web.xml</code>, <code>@WebServlet</code> routing, credential checking in <code>doPost()</code>, and <code>response.sendRedirect("WelcomeServlet")</code>.</p>
+        <div class="info-tags">
+          <span class="tag"><i class="fa-solid fa-code"></i> Login.html</span>
+          <span class="tag"><i class="fa-solid fa-file-code"></i> LoginServlet.java</span>
+          <span class="tag"><i class="fa-solid fa-file-code"></i> WelcomeServlet.java</span>
+          <span class="tag"><i class="fa-solid fa-box"></i> package com.institution</span>
+          <span class="tag"><i class="fa-solid fa-server"></i> Apache Tomcat 11 / Jakarta EE</span>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-html5" style="color: #f97316;"></i> src/main/webapp/Login.html</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-login-html')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="InstitutionStudentLogin/Login.html" download="Login.html" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .html</a>
+          </div>
+        </div>
+        <pre><code id="code-login-html" class="language-markup">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;Insert title here&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+	&lt;h2&gt;Student Login&lt;/h2&gt;
+	&lt;form action=&quot;LoginServlet&quot; method=&quot;post&quot;&gt;
+	
+		&lt;label&gt;Username: &lt;/label&gt;
+		&lt;input type=&quot;text&quot; name=&quot;username&quot; required /&gt;
+		
+		&lt;br&gt;&lt;br&gt;
+		
+		&lt;label&gt;Password: &lt;/label&gt;
+		&lt;input type=&quot;password&quot; name=&quot;password&quot; required /&gt;
+		
+		&lt;br&gt;&lt;br&gt;
+		
+		&lt;button type=&quot;submit&quot;&gt;Login&lt;/button&gt;
+	
+	&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> src/main/java/com/institution/LoginServlet.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-login-servlet')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="InstitutionStudentLogin/LoginServlet.java" download="LoginServlet.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-login-servlet" class="language-java">package com.institution;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+@WebServlet(&quot;/LoginServlet&quot;)
+public class LoginServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+    
+    public LoginServlet() {
+    }
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+			throws ServletException, IOException {
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+			throws ServletException, IOException {
+		//get username and password
+		String username = request.getParameter(&quot;username&quot;);
+		String password = request.getParameter(&quot;password&quot;);
+		
+		//Validate Credentials
+		if(&quot;Kim Chaeyoung&quot;.equals(username) &amp;&amp; &quot;Chae@1102&quot;.equals(password)){
+			response.sendRedirect(&quot;WelcomeServlet&quot;);
+		}else {
+			response.setContentType(&quot;text/html&quot;);
+			
+			PrintWriter out = response.getWriter();
+	        out.println(&quot;&lt;h2&gt;Invalid Username or Password&lt;/h2&gt;&quot;);
+            out.println(&quot;&lt;a href=&#x27;Login.html&#x27;&gt;Try Again&lt;/a&gt;&quot;);
+		}
+	}
+
+}</code></pre>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-brands fa-java" style="color: #ea580c;"></i> src/main/java/com/institution/WelcomeServlet.java</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-welcome-servlet')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="InstitutionStudentLogin/WelcomeServlet.java" download="WelcomeServlet.java" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .java</a>
+          </div>
+        </div>
+        <pre><code id="code-welcome-servlet" class="language-java">package com.institution;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+/**
+ * Servlet implementation class WelcomeServlet
+ */
+@WebServlet(&quot;/WelcomeServlet&quot;)
+public class WelcomeServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    public WelcomeServlet() {
+    }
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.setContentType(&quot;text/html&quot;);
+
+        PrintWriter out = response.getWriter();
+
+        out.println(&quot;&lt;html&gt;&quot;);
+        out.println(&quot;&lt;body&gt;&quot;);
+        out.println(&quot;&lt;h1&gt;Welcome Student!&lt;/h1&gt;&quot;);
+        out.println(&quot;&lt;p&gt;Login Successful&lt;/p&gt;&quot;);
+        out.println(&quot;&lt;/body&gt;&quot;);
+        out.println(&quot;&lt;/html&gt;&quot;);
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		doGet(request, response);
+	}
+
+}</code></pre>
+      </div>
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="file-name"><i class="fa-solid fa-gear" style="color: #38bdf8;"></i> src/main/webapp/WEB-INF/web.xml</span>
+          </div>
+          <div class="window-actions">
+            <button class="action-btn" onclick="copyCode('code-login-xml')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            <a href="InstitutionStudentLogin/web.xml" download="web.xml" class="action-btn secondary"><i class="fa-solid fa-download"></i> Download .xml</a>
+          </div>
+        </div>
+        <pre><code id="code-login-xml" class="language-markup">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;web-app xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns=&quot;https://jakarta.ee/xml/ns/jakartaee&quot; xsi:schemaLocation=&quot;https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd&quot; id=&quot;WebApp_ID&quot; version=&quot;5.0&quot;&gt;
+  &lt;display-name&gt;InstitutionStudentLogin&lt;/display-name&gt;
+  &lt;welcome-file-list&gt;
+    &lt;welcome-file&gt;Login.html&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;index.html&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;index.jsp&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;index.htm&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;index.xhtml&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;default.html&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;default.jsp&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;default.htm&lt;/welcome-file&gt;
+    &lt;welcome-file&gt;default.xhtml&lt;/welcome-file&gt;
+  &lt;/welcome-file-list&gt;
+&lt;/web-app&gt;</code></pre>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <i class="fa-solid fa-globe"></i> Expected Browser Flow (Apache Tomcat 11.0.29)
+        </div>
+        <div class="terminal-body"><span class="terminal-prompt">GET http://localhost:8080/InstitutionStudentLogin/</span>
+→ web.xml welcome-file serves Login.html
+
+<span class="terminal-prompt">POST http://localhost:8080/InstitutionStudentLogin/LoginServlet</span>
+→ Valid credentials → 302 Redirect to WelcomeServlet → "Welcome Student! Login Successful"
+→ Invalid credentials → "Invalid Username or Password" + Try Again link to Login.html</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Surya | Java Backend Development • Java Servlet Assignments
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">Code copied to clipboard!</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script>
+    const tabs = ["register", "login"];
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.program-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetView = document.getElementById(tabId);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      const index = tabs.indexOf(tabId);
+      if (index !== -1 && buttons[index]) {
+        buttons[index].classList.add('active');
+      }
+
+      window.location.hash = tabId;
+    }
+
+    function copyCode(elementId) {
+      const codeElement = document.getElementById(elementId);
+      if (codeElement) {
+        navigator.clipboard.writeText(codeElement.innerText).then(() => {
+          showToast('Code copied to clipboard!');
+        }).catch(() => {
+          showToast('Failed to copy code.');
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    function handleRoute() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const fileParam = urlParams.get('file');
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const target = fileParam ? fileParam.toLowerCase() : hash;
+
+      if (target && tabs.includes(target)) {
+        switchTab(target);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', handleRoute);
+    window.addEventListener('hashchange', handleRoute);
+  </script>
+</body>
+</html>

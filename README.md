@@ -107,6 +107,11 @@ Welcome to my Java Full Stack Backend course repository!
 - [`StudentRollNumbers.java`](map%20assignement/StudentRollNumbers.java) — Uses `TreeMap` to keep student roll numbers sorted in ascending order without duplicate keys.
 - 🔗 **Interactive Viewer:** [View Online](https://suryav1980.github.io/BackendCourse/map%20assignement/index.html)
 
+### 13. [Java Servlet Assignments (`Servlet_Assignment/`)](Servlet_Assignment/)
+- **InstitutionStudentRegister** ([`index.html`](Servlet_Assignment/InstitutionStudentRegister/index.html), [`Registration.java`](Servlet_Assignment/InstitutionStudentRegister/Registration.java), [`web.xml`](Servlet_Assignment/InstitutionStudentRegister/web.xml)) — Student registration HTML form submitting via `POST` to a Jakarta Servlet (`@WebServlet("/Registration")`).
+- **InstitutionStudentLogin** ([`Login.html`](Servlet_Assignment/InstitutionStudentLogin/Login.html), [`LoginServlet.java`](Servlet_Assignment/InstitutionStudentLogin/LoginServlet.java), [`WelcomeServlet.java`](Servlet_Assignment/InstitutionStudentLogin/WelcomeServlet.java), [`web.xml`](Servlet_Assignment/InstitutionStudentLogin/web.xml)) — Student login workflow with `web.xml` welcome-file configuration, credential validation in `doPost()`, and `sendRedirect("WelcomeServlet")`.
+- 🔗 **Interactive Viewer:** [View Online](https://suryav1980.github.io/BackendCourse/Servlet_Assignment/index.html)
+
 ---
 
 Developed by **Surya** • Java Backend Development
