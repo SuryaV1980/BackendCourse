@@ -1,372 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <title>My Learning Journey | Surya</title>
+  <meta name="description" content="Complete Java Backend and Frontend Learning Journey by Surya.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>My Learning Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
-  <style>
-    *{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-html{
-  scroll-behavior: smooth;
-}
-body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:linear-gradient(135deg,#0f172a,#1e3a8a);
-}
-
-.projects{
-
-    width:90%;
-    max-width:1200px;
-    margin:50px auto;
-}
-
-.projects h1{
-
-    text-align:center;
-    color:white;
-    font-size:45px;
-    margin-bottom:40px;
-}
-
-.project-box{
-
-    display:flex;
-    justify-content:center;
-    gap:40px;
-    flex-wrap:wrap;
-}
-
-.category{
-
-    width:500px;
-    background:white;
-    border-radius:20px;
-    padding:30px;
-    box-shadow:0 15px 30px rgba(0,0,0,.3);
-}
-
-.category h2{
-
-    text-align:center;
-    color:#2563eb;
-    margin-bottom:25px;
-}
-
-.days{
-
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:15px;
-}
-
-.days a{
-
-    text-decoration:none;
-    background:#2563eb;
-    color:white;
-    text-align:center;
-    padding:18px;
-    border-radius:12px;
-    font-weight:bold;
-    transition:.3s;
-}
-
-.days a:hover{
-
-    background:#111827;
-    transform:translateY(-5px);
-}
-  </style>
 </head>
-<body>
-  <section class="projects">
+<body data-portal-context="java" data-base-depth="1" data-default-filter="all">
+  <div class="wrap">
+    <header>
+      <a class="logo" href="../index.html" aria-label="Back to Surya portfolio">S</a>
+      <nav aria-label="Journey Navigation">
+        <a href="../index.html">portfolio</a>
+        <a class="hide-sm" href="../index.html#works">works</a>
+        <a class="is-active" href="#journey">journey</a>
+        <a href="../index.html#touch">say hi</a>
+        <button class="theme" id="theme" type="button">theme</button>
+      </nav>
+    </header>
 
-    <h1>My Learning Journey</h1>
+    <main id="top">
+      <section id="journey" style="padding-top:36px">
+        <h2>My learning journey</h2>
+        <p class="sub">All Java programming assignments and frontend tracks in one searchable archive.</p>
 
-    <div class="project-box">
-
-        <!-- 1. Variable -->
-
-        <div class="category">
-
-            <h2>1. Java (Variable Types)</h2>
-
-            <div class="days">
-
-                <a href="../Variable_Types/index.html#studentregistration">1. Student Registration</a>
-                <a href="../Variable_Types/index.html#employeecounter">2. Employee Counter</a>
-                <a href="../Variable_Types/index.html#electricitybillcalculator">3. Electricity Bill</a>
-                <a href="../Variable_Types/index.html">View All (.java Viewer)</a>
-
-            </div>
+        <div class="journey-controls">
+          <div class="filter-row" role="tablist" aria-label="Filter learning modules">
+            <button class="ing is-active" type="button" data-journey-filter="all" aria-pressed="true">All Merged (21)</button>
+            <button class="ing" type="button" data-journey-filter="java-core" aria-pressed="false">Java Core (01–04)</button>
+            <button class="ing" type="button" data-journey-filter="java-all" aria-pressed="false">All Java (15)</button>
+            <button class="ing" type="button" data-journey-filter="frontend" aria-pressed="false">Frontend &amp; SQL (6)</button>
+          </div>
+          <input class="search-input" id="journey-search" type="search" placeholder="Search assignments..." aria-label="Search assignments">
         </div>
 
-        <!-- 2. Method Assignment -->
+        <div class="journey-list" id="journey-list" aria-live="polite"></div>
 
-        <div class="category">
-
-            <h2>2. Java (Methods Assignment)</h2>
-
-            <div class="days">
-
-                <a href="../Method/index.html#employeesalary">1. Employee Salary</a>
-                <a href="../Method/index.html#studentresult">2. Student Result</a>
-                <a href="../Method/index.html#shoppingcart">3. Shopping Cart</a>
-                <a href="../Method/index.html#electricitybill">4. Electricity Bill</a>
-                <a href="../Method/index.html#bankoperations">5. Banking Operations</a>
-                <a href="../Method/index.html">View All (.java Viewer)</a>
-
-            </div>
+        <div class="journey-cta">
+          <a class="btn" href="../index.html">&larr; Back to portfolio</a>
         </div>
+      </section>
+    </main>
 
-        <!-- 3. Constructor -->
+    <footer>&copy; 2026 Surya. Hand-built with HTML, CSS and JavaScript.</footer>
+  </div>
 
-        <div class="category">
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">&uarr;</button>
 
-            <h2>3. Java (Constructors)</h2>
-
-            <div class="days">
-
-                <a href="../Constructor/index.html#student">1. Student (Default)</a>
-                <a href="../Constructor/index.html#bankaccount">2. Bank Account</a>
-                <a href="../Constructor/index.html#employee">3. Employee (Parameterized)</a>
-                <a href="../Constructor/index.html#product">4. Product (Overloading)</a>
-                <a href="../Constructor/index.html#studentrecords">5. Student Records (Copy)</a>
-                <a href="../Constructor/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <!-- 4. OOPs -->
-
-        <div class="category">
-
-            <h2>4. Java (OOPs Concepts)</h2>
-
-            <div class="days">
-
-                <a href="../OOPs/index.html#studentoverloading">1. Constructor Overloading</a>
-                <a href="../OOPs/index.html#polymorphismdemo">2. Overloading &amp; Overriding</a>
-                <a href="../OOPs/index.html#bankaccountencapsulation">3. Bank Encapsulation</a>
-                <a href="../OOPs/index.html#employeeresponsibility">4. Inheritance &amp; Responsibility</a>
-                <a href="../OOPs/index.html#paymentpolymorphism">5. Abstract Payment</a>
-                <a href="../OOPs/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <div class="category">
-
-            <h2>4. Java (OOPs Tasks)</h2>
-
-            <div class="days">
-
-                <a href="../OOPs_Assignment/index.html#constructoroverloading">1. Constructor Overloading</a>
-                <a href="../OOPs_Assignment/index.html#methodoverloading">2a. Method Overloading</a>
-                <a href="../OOPs_Assignment/index.html#methodoverriding">2b. Method Overriding</a>
-                <a href="../OOPs_Assignment/index.html#encapsulation">3. Encapsulation</a>
-                <a href="../OOPs_Assignment/index.html#inheritance">4. Inheritance</a>
-                <a href="../OOPs_Assignment/index.html#abstraction">5. Abstraction</a>
-                <a href="../OOPs_Assignment/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <!-- 5. Inheritance -->
-
-        <div class="category">
-
-            <h2>5. Java (Inheritance)</h2>
-
-            <div class="days">
-
-                <a href="../Inheritance/index.html#employee">1. Employee Hierarchy</a>
-                <a href="../Inheritance/index.html#vehicle">2. Vehicle Hierarchy</a>
-                <a href="../Inheritance/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <!-- 6. Control Statement -->
-
-        <div class="category">
-
-            <h2>6. Java (Control Statements)</h2>
-
-            <div class="days">
-
-                <a href="../Control%20Statement/index.html#atm">1. ATM Simulation</a>
-                <a href="../Control%20Statement/index.html#electricity">2. Electricity Bill</a>
-                <a href="../Control%20Statement/index.html#login">3. Login Attempt</a>
-                <a href="../Control%20Statement/index.html#skipmultiples">4. Skip Multiples of 3</a>
-                <a href="../Control%20Statement/index.html#studentgrade">5. Student Grade</a>
-                <a href="../Control%20Statement/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <!-- 7. Array -->
-
-        <div class="category">
-
-            <h2>7. Java (Array Assignment)</h2>
-
-            <div class="days">
-
-                <a href="../assignment/index.html#average">1. Array Average</a>
-                <a href="../assignment/index.html#evenodd">2. Even & Odd Count</a>
-                <a href="../assignment/index.html#largest">3. Largest Number</a>
-                <a href="../assignment/index.html#numbercount">4. Positive/Negative/Zero</a>
-                <a href="../assignment/index.html#smallest">5. Smallest Number</a>
-                <a href="../assignment/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <!-- 8. Pattern -->
-
-        <div class="category">
-
-            <h2>8. Java (Patterns - 20 Tasks)</h2>
-
-            <div class="days">
-
-                <a href="../Patterns/index.html#squarehollow">1. Square Hollow</a>
-                <a href="../Patterns/index.html#numbertriangular">2. Number Triangular</a>
-                <a href="../Patterns/index.html#numberincpyramid">3. Num Increasing Pyramid</a>
-                <a href="../Patterns/index.html#numberincrevpyramid">4. Num Reverse Pyramid</a>
-                <a href="../Patterns/index.html#numberchangingpyramid">5. Num Changing Pyramid</a>
-                <a href="../Patterns/index.html#zeroonetriangle">6. Zero-One Triangle</a>
-                <a href="../Patterns/index.html#palindrometriangular">7. Palindrome Triangular</a>
-                <a href="../Patterns/index.html#rhombus">8. Rhombus Pattern</a>
-                <a href="../Patterns/index.html#diamond">9. Diamond Pattern</a>
-                <a href="../Patterns/index.html#butterfly">10. Butterfly Star</a>
-                <a href="../Patterns/index.html#squarefill">11. Square Fill</a>
-                <a href="../Patterns/index.html#righthalf">12. Right Half Pyramid</a>
-                <a href="../Patterns/index.html#revrighthalf">13. Rev Right Half Pyramid</a>
-                <a href="../Patterns/index.html#lefthalf">14. Left Half Pyramid</a>
-                <a href="../Patterns/index.html#revlefthalf">15. Rev Left Half Pyramid</a>
-                <a href="../Patterns/index.html#kpattern">16. K Pattern</a>
-                <a href="../Patterns/index.html#trianglestar">17. Triangle Star</a>
-                <a href="../Patterns/index.html#revnumbertriangle">18. Rev Number Triangle</a>
-                <a href="../Patterns/index.html#mirrorimagetriangle">19. Mirror Image Triangle</a>
-                <a href="../Patterns/index.html#hollowtriangle">20. Hollow Triangle</a>
-                <a href="../Patterns/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <!-- 9. String -->
-
-        <div class="category">
-
-            <h2>9. Java (String Assignment)</h2>
-
-            <div class="days">
-
-                <a href="../String_Assignment/index.html#findstring">1. First Non-Repeated Char</a>
-                <a href="../String_Assignment/index.html#duplicate">2. Remove Duplicates</a>
-                <a href="../String_Assignment/index.html#reverse">3. Reverse Words</a>
-                <a href="../String_Assignment/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <!-- 10. JDBC -->
-
-        <div class="category">
-
-            <h2>10. Java (JDBC Assignment)</h2>
-
-            <div class="days">
-
-                <a href="../jdbc/index.html#statement">1. Statement Operations</a>
-                <a href="../jdbc/index.html#preparedstatement">2. PreparedStatement (Scanner)</a>
-                <a href="../jdbc/index.html#callablestatement">3. CallableStatement (Procedures)</a>
-                <a href="../jdbc/index.html#transaction">4. Transactions &amp; Batch</a>
-                <a href="../jdbc/index.html#sql">5. SQL Schema &amp; Procedures</a>
-                <a href="../jdbc/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <div class="category">
-
-            <h2>10. Java (JDBC - school_db)</h2>
-
-            <div class="days">
-
-                <a href="../JDBC_Assignment/index.html#statement">A. Statement</a>
-                <a href="../JDBC_Assignment/index.html#preparedstatement">B. PreparedStatement</a>
-                <a href="../JDBC_Assignment/index.html#callablestatement">C. CallableStatement</a>
-                <a href="../JDBC_Assignment/index.html#transaction">D. Transactions &amp; Batch</a>
-                <a href="../JDBC_Assignment/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <!-- 11. Collection -->
-
-        <div class="category">
-
-            <h2>11. Java (Collection Framework)</h2>
-
-            <div class="days">
-
-                <a href="../Collection_Framework/index.html#studentmarks">1. Student Marks (ArrayList)</a>
-                <a href="../Collection_Framework/index.html#musicplayer">2. Music Player (LinkedList)</a>
-                <a href="../Collection_Framework/index.html#emailregistration">3. Unique Emails (HashSet)</a>
-                <a href="../Collection_Framework/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <!-- 12. Map -->
-
-        <div class="category">
-
-            <h2>12. Java (Map Assignment)</h2>
-
-            <div class="days">
-
-                <a href="../map%20assignement/index.html#employeerecords">1. Employee Records (HashMap)</a>
-                <a href="../map%20assignement/index.html#customerorders">2. Customer Orders (LinkedHashMap)</a>
-                <a href="../map%20assignement/index.html#studentrollnumbers">3. Student Roll Numbers (TreeMap)</a>
-                <a href="../map%20assignement/index.html">View All (.java Viewer)</a>
-
-            </div>
-        </div>
-
-        <!-- 13. Servlets -->
-
-        <div class="category">
-
-            <h2>13. Java (Servlets - Tomcat 11)</h2>
-
-            <div class="days">
-
-                <a href="../Servlet_Assignment/index.html#register">1. Student Registration</a>
-                <a href="../Servlet_Assignment/index.html#login">2. Student Login</a>
-                <a href="../Servlet_Assignment/index.html">View All (Servlet Viewer)</a>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div style="text-align: center; margin-top: 50px;">
-      <a href="../index.html" style="display: inline-block; text-decoration: none; color: white; background: #2563eb; padding: 14px 32px; border-radius: 30px; font-weight: bold; font-size: 16px; transition: .3s; box-shadow: 0 10px 20px rgba(0,0,0,.2);">← Back to Portfolio</a>
-    </div>
-
-</section>
+  <script src="portfolio.js"></script>
 </body>
 </html>
